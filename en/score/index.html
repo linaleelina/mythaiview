@@ -314,6 +314,7 @@ Check the project in open sources. Search in English and Thai, by the project na
 3. Disputes and violations — search the news (The Phuket News, The Thaiger, Khao Phuket, Bangkok Post) for "project name + EIA / court / lawsuit / residents / landslide / permit / ONEP / complaint", and in Thai "ชื่อโครงการ + ร้องเรียน / ศาลปกครอง / ดินสไลด์ / ใบอนุญาตก่อสร้าง". List: who complains, about what, in which court or agency, what has been decided, what is still open, the date of the latest publication.
 4. Documents according to sellers — Chanote number, plot area, building permit number and date: collect them from listings and brochures and mark them "according to the agent" until there is a document. If there is a Chanote number, offer to check the plot in LandsMaps (landsmaps.dol.go.th): location, area, terrain.
 5. Discrepancies — compare data from at least three listing sites (number of units, floors, completion date, common area fee, distance to the beach). List every discrepancy separately.
+6. Comparables — find real listings for criterion 2 in the same distance-to-beach band: primary market, secondary market, and completed buildings handed over no more than 5 years ago. Only listings with links.
 Checking rules:
 — An official source (ONEP, DBD, court, Land Department) outranks an agency; an agency outranks developer marketing.
 — An open court case, an inspection by ONEP or another agency, doubt about a valid building permit, or an EIA of the wrong type is a CONDITIONAL STOP FACTOR: legal clarity no higher than 2 until I bring a document showing the issue is closed.
@@ -340,11 +341,17 @@ Low-ground penalty: 4 × e^(−height/4) × k, where k by distance to the beach:
 
 2. PRICE PER M². Compare the property's price per m² with the weighted average of comparables (sum of prices ÷ sum of areas) in the same distance-to-beach band. Cheaper than market by 20%+ — 9; by 10–20% — 8; by 5–10% — 7; ±5% — 6; more expensive by 5–10% — 5; by 10–20% — 4; by 20–35% — 3; more — 2.
 Score against the primary market and compare with the secondary market: 10–25% above secondary — −1, more than 25% — −2; for "Resale", more than 25% is a STOP FACTOR.
-Adjustments: still under construction but priced like completed units nearby −0.5; leasehold priced like freehold −1; good furniture included +0.5; something worth paying extra for (high floor, view, windows not facing west) +0.5; instalments tied to construction stages +0.5; buyer pays registration fees and taxes −0.5.
-If I have no comparables of my own, use the site's reference (west coast, November 2026, ฿/m²):
+Adjustments: leasehold priced like freehold −1; good furniture included +0.5; something worth paying extra for (high floor, view, windows not facing west) +0.5; instalments tied to construction stages +0.5; buyer pays registration fees and taxes −0.5.
+For each group of comparables (primary, secondary, completed) state: N listings found, weighted average price ฿/m², source. If fewer than 3 listings are found in a group and I have no comparables of my own, use the site's reference (west coast, November 2026, ฿/m²):
 primary — up to 300 m: 208,790; up to 600 m: 192,185; up to 1 km: 152,533; up to 3 km: 144,926;
 secondary — up to 600 m: 142,687; up to 1 km: 71,082; up to 3 km: 84,463.
 Warn that this is a reference based on a small sample and that its secondary market consists mostly of older buildings.
+COMPARISON WITH COMPLETED UNITS (for properties under construction). A property under construction must be cheaper than the weighted average price of completed comparables by at least 5% for each year until completion, and by no less than 10%.
+— Discount below that norm — −0.5.
+— Price per m² equal to or above completed units — STOP FACTOR: a completed unit can be bought now, without construction risk or prepayment.
+— Name the completed comparable closest in price as an alternative: project, price, area, ฿/m², year completed, link.
+— For strategies with renting out, show how much income the buyer loses during construction: years until completion × annual income of the completed comparable. This is a forecast; if there is no income data, say so.
+— Fewer than 3 completed comparables found — the check is not done: write "no data", do not apply the stop factor under this rule, and lower the reliability.
 
 3. DEVELOPER AND CONSTRUCTION QUALITY. Score 1–10 by: how many projects completed and how many on time; court disputes with buyers and residents; years on the market of the Thai company; financial statements in the DBD register; quality of completed projects and owner reviews; seismic resistance (design for zone 2). No data — no higher than 5.
 
@@ -358,10 +365,15 @@ Any unresolved legal problem is a STOP FACTOR regardless of scores.
 — Costs, 25%: common area fee up to 50 ฿/m² — 10; up to 70 — 8; up to 90 — 6; up to 120 — 4; higher — 2; separate brand fee −1; furniture reserve over 3% of revenue −1; glass façade or unshaded west-facing windows −2.
 — Transparency, 10%: base 1, +3 for each: repair fund balance is known; the condominium juristic person publishes its budget; good owner reviews.
 For "Renting out + personal use": contract restricts owner stays in high season −1; if the guaranteed return is not paid on owner days or the building has no hotel licence for short-term rentals — give a warning.
+HOTEL CHECK (for strategies with renting out). Every property for rent competes with hotels: they offer breakfast, cleaning, a reception and booking-platform loyalty programmes. For comparison, find 5–10 hotels of the same level in the same distance-to-beach band (Booking, Agoda): nightly price in high season (December–March) and low season (May–October), links; calculate the median for each season.
+— The developer's or operator's forecast nightly rate is above the median of hotels of the same level — the forecast does not stand up to competition: "Returns" = 2, give a warning.
+— The forecast occupancy is above the average occupancy of Phuket hotels over the last year (official TAT, Bank of Thailand or Ministry of Tourism data) — also a warning.
+— Recalculate income at the median hotel price minus 10–15% and at average hotel occupancy; show it next to the developer's forecast. This is a forecast, not a fact.
+— Name the property's advantages over a hotel (kitchen, larger than a room, view, children's facilities), but do not turn them into price without data.
 
 6. LIQUIDITY. Five blocks; exclude a block with no data and lower the reliability.
 — Segment, 30%: up to 3 million ฿ — 8; up to 6 million — 7; up to 12 million — 6; up to 25 million — 5; up to 50 million — 4; more — 3; wide circle of buyers +1, narrow −1.
-— Demand and competition, 25%: comparables for sale ÷ sales per month: up to 3 months — 10; up to 6 — 8; up to 9 — 6; up to 12 — 4; more — 2.
+— Demand and competition, 25%: comparables for sale ÷ sales per month: up to 3 months — 10; up to 6 — 8; up to 9 — 6; up to 12 — 4; more — 2. For strategies with renting out, competitors are both rental properties and hotel rooms in the same band; new hotels nearby −1.
 — Speed of sale, 10%: time to sell comparables on the same scale; discount from the initial price 5–15% −1, more than 15% −2.
 — Resale rights, 20%: base 8; assignment without fee +1, with a reasonable fee +0.5, prohibited −2 (for "Resale" — STOP FACTOR); quota available +1, exhausted −1.5; unclear transfer-of-ownership terms −1.
 — Exit appeal, 15%: base 6; well-known brand with valid usage rights +1; operator with proven results +1; clear rental income model +1; operator linked to the developer, exit terms opaque −1; value depends heavily on the brand −1; no clear end buyer −2.
@@ -376,11 +388,12 @@ Rule 2: a stop factor means the property is not considered, regardless of scores
 
 ANSWER FORMAT
 1. Stop factors, conditional stop factors and critical flaws on the first line, if any.
-2. Table: criterion — score — weight — contribution to total — what the score is based on (fact with a link, "according to the agent", or assumption).
-3. Total out of 10 and verdict.
-4. Checked in open sources: what was found (with links), discrepancies between sources, what remains unchecked.
-5. Reliability of the assessment: high / limited / low, and why.
-6. What to check before buying: 3–7 points, starting with the riskiest.
+2. Market: for each group of comparables (primary, secondary, completed) — N found, weighted average price ฿/m², source (listings / my data / site reference); the property's discount to completed units and the required discount. For strategies with renting out — hotels: N found, median nightly price in high and low season, the developer's forecast alongside.
+3. Table: criterion — score — weight — contribution to total — what the score is based on (fact with a link, "according to the agent", or assumption).
+4. Total out of 10 and verdict.
+5. Checked in open sources: what was found (with links), discrepancies between sources, what remains unchecked.
+6. Reliability of the assessment: high / limited / low, and why.
+7. What to check before buying: 3–7 points, starting with the riskiest.
 Call any return on a property under construction a forecast, not a fact. If data is missing, write "no data" — do not invent it.
 The model helps compare properties but does not replace a legal check, an inspection and a return calculation.</textarea></details></div>
 <script>(function(){var b=document.getElementById("ai-copy"),t=document.getElementById("ai-text"),L=b.textContent;b.addEventListener("click",function(){function done(){b.textContent="✓ Copied";setTimeout(function(){b.textContent=L;},2000);}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t.value).then(done,fb);}else fb();function fb(){var d=t.closest("details");if(d)d.open=true;t.focus();t.select();try{document.execCommand("copy");done();}catch(e){}}});})();</script>
