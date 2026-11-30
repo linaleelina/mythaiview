@@ -308,90 +308,10 @@ footer{border-top:1px solid var(--line);background:var(--card)}
   </div>
 
   <div class="prose">
-  <h2 id="calc-yield">Payback calculator<sup><a href="#fn-payback" style="text-decoration:none;color:inherit">²</a></sup>: effective<sup><a href="#fn-effective" style="text-decoration:none;color:inherit">³</a></sup> vs advertised</h2>
-  <p>Enter the figures from the developer's or management company's offer. The default values are only an example; replace them with your own.</p>
+  <h2 id="calc-yield">Payback calculator: effective vs advertised</h2>
+  <p>Payback — effective, from net income after all costs and taxes, and advertised, from the developer's promises — together with the full return on the deal including purchase, rent and sale is calculated by the deal return calculator. It also has an AI prompt.</p>
+  <p><a href="../yield/" style="display:inline-block;margin-top:.4rem;font-weight:600;padding:10px 18px;border-radius:8px;background:#2e9e4f;color:#fff;text-decoration:none">Open the deal return calculator →</a></p>
   </div>
-  <div class="calc" id="yc">
-    <div>
-      <div class="f"><label for="y-price">Purchase price, baht</label><input id="y-price" type="number" inputmode="numeric" min="0" step="100000" value="6000000"></div>
-      <div class="f"><label for="y-area">Area, m²</label><input id="y-area" type="number" inputmode="numeric" min="1" step="1" value="35"></div>
-      <div class="f"><label for="y-mode">How you rent it out</label><select id="y-mode"><option value="short">Daily (a hotel licence is required)</option><option value="long">Monthly, 30 days or more</option></select></div>
-      <div class="f y-short"><label for="y-adr">Average daily rate (ADR), baht</label><input id="y-adr" type="number" inputmode="numeric" min="0" step="100" value="2500"></div>
-      <div class="f y-short"><label for="y-occ">Occupancy for the year, %</label><input id="y-occ" type="number" min="0" max="100" step="1" value="60"><span class="hint">Annual average, including the low season</span></div>
-      <div class="f y-long" hidden><label for="y-rent">Rent per month, baht</label><input id="y-rent" type="number" inputmode="numeric" min="0" step="1000" value="20000"></div>
-      <div class="f y-long" hidden><label for="y-months">Months rented per year</label><input id="y-months" type="number" min="0" max="12" step="1" value="11"></div>
-      <div class="f"><label for="y-mgmt">Management company fee, % of revenue</label><input id="y-mgmt" type="number" min="0" max="100" step="1" value="30"></div>
-      <div class="f"><label for="y-cam">Common area fee, baht per m² per month</label><input id="y-cam" type="number" min="0" step="5" value="60"></div>
-      <div class="f"><label for="y-util">Electricity and utilities paid by the owner, baht per year</label><input id="y-util" type="number" inputmode="numeric" min="0" step="1000" value="30000"><span class="hint">With monthly rentals the tenant usually pays</span></div>
-      <div class="f"><label for="y-rep">Repairs and refurbishment, % of price per year</label><input id="y-rep" type="number" min="0" step="0.1" value="1"></div>
-      <div class="f"><label for="y-ins">Insurance and other, baht per year</label><input id="y-ins" type="number" inputmode="numeric" min="0" step="1000" value="5000"></div>
-      <div class="f"><label for="y-tax">Tax on rent</label><select id="y-tax"><option value="nr">Non-resident: 15% withheld from payments</option><option value="r">Resident: by scale, 30% deduction</option></select></div>
-      <div class="f"><label for="y-ad">Advertised yield, % (for comparison)</label><input id="y-ad" type="number" min="0" step="0.5" value="8"></div>
-    </div>
-    <div class="res" aria-live="polite">
-      <div style="color:var(--muted);font-size:.9rem">Net yield per year</div>
-      <div class="big num" id="y-net-pct">0%</div>
-      <div style="margin:.2rem 0 .8rem;color:var(--muted)" id="y-vs">—</div>
-      <div class="row"><span>Rental revenue</span><span id="y-gross">0</span></div>
-      <div class="row"><span>Management company fee</span><span id="y-fee">0</span></div>
-      <div class="row"><span>Common area fee</span><span id="y-camv">0</span></div>
-      <div class="row"><span>Electricity and utilities</span><span id="y-utilv">0</span></div>
-      <div class="row"><span>Repairs and refurbishment</span><span id="y-repv">0</span></div>
-      <div class="row"><span>Insurance and other</span><span id="y-insv">0</span></div>
-      <div class="row"><span>Land and building tax (≈0.02%)</span><span id="y-ltax">0</span></div>
-      <div class="row"><span>Tax on rental income</span><span id="y-itax">0</span></div>
-      <div class="row"><span><b>Net income for the year</b></span><span id="y-net"><b>0</b></span></div>
-      <div class="row"><span>Price per m²</span><span id="y-ppm">0</span></div>
-      <div class="row"><span>Net income per m² per year</span><span id="y-npm">0</span></div>
-      <div class="row"><span><b>Effective payback<sup><a href="#fn-effective" style="text-decoration:none;color:inherit">³</a></sup></b></span><span id="y-pay"><b>—</b></span></div>
-      <div class="row"><span>Advertised payback</span><span id="y-payad">—</span></div>
-    </div>
-  </div>
-  <p class="prose" style="font-size:.88rem;color:var(--muted)">A simplified calculation<sup><a href="#fn-how-invest" style="text-decoration:none;color:inherit">⁴</a></sup>. The resident's tax is calculated only on rental income, without other income or personal deductions. Land and building tax is calculated on the purchase price, not the cadastral valuation. Price growth, exchange rates and exit costs are not included; you can calculate exit costs on the <a href="../exit/">"Selling and exit"</a> page.</p>
-  <p id="fn-payback" class="prose" style="font-size:.88rem;color:var(--muted);border-top:1px solid var(--line);padding-top:.6rem;margin-top:1.2rem">² Payback (payback period) is how many years it takes for the income from a property to return the amount invested: purchase price ÷ income per year. Effective payback is calculated from net income, that is after the management company fee, common area fee, utilities, repairs, insurance and taxes. Advertised payback is based on the yield promised by the developer or agent: 100 ÷ advertised yield. Growth in the property's price, inflation and exit costs are not included here.</p>
-  <p id="fn-effective" class="prose" style="font-size:.88rem;color:var(--muted);border-top:1px solid var(--line);padding-top:.6rem;margin-top:1.2rem">³ Effective here means estimated: payback calculated on the net income that actually remains with the owner after all costs and taxes. Advertised means calculated on the yield promised by the developer or agent. This is not a standard economic term but a label used on this site; in economics this indicator is called the "payback period".</p>
-
-  <div class="prose">
-<script>
-(function(){
-  var fmt=new Intl.NumberFormat("en-US",{maximumFractionDigits:0});
-  function n(id){var x=parseFloat(document.getElementById(id).value);return isFinite(x)&&x>0?x:0;}
-  function set(id,v){document.getElementById(id).textContent=v;}
-  function money(v){return fmt.format(Math.round(v))+" ฿";}
-  function scale(net,first){var B=[[150000,first],[300000,.05],[500000,.10],[750000,.15],[1000000,.20],[2000000,.25],[5000000,.30],[Infinity,.35]],t=0,p=0;
-    for(var i=0;i<B.length;i++){var s=Math.max(0,Math.min(net,B[i][0])-p);t+=s*B[i][1];p=B[i][0];if(net<=p)break;}return t;}
-  // доходность
-  var mode=document.getElementById("y-mode");
-  function y(){
-    var short=mode.value==="short";
-    document.querySelectorAll("#yc .y-short").forEach(function(e){e.hidden=!short;});
-    document.querySelectorAll("#yc .y-long").forEach(function(e){e.hidden=short;});
-    var price=n("y-price"),area=n("y-area")||1;
-    var gross=short?n("y-adr")*365*Math.min(n("y-occ"),100)/100:n("y-rent")*Math.min(n("y-months"),12);
-    var fee=gross*Math.min(n("y-mgmt"),100)/100, own=gross-fee;
-    var cam=n("y-cam")*area*12, util=n("y-util"), rep=price*n("y-rep")/100, ins=n("y-ins"), lt=price*0.0002;
-    var itax=document.getElementById("y-tax").value==="nr"?own*0.15:scale(own*0.7,0);
-    var net=own-cam-util-rep-ins-lt-itax, pct=price?net/price*100:0, ad=n("y-ad");
-    set("y-net-pct",pct.toFixed(1)+"%");
-    set("y-vs",ad?("Advertised "+String(ad)+"% — a difference of "+(ad-pct).toFixed(1)+" pp"):"—");
-    set("y-gross",money(gross));set("y-fee","− "+money(fee));set("y-camv","− "+money(cam));set("y-utilv","− "+money(util));
-    set("y-repv","− "+money(rep));set("y-insv","− "+money(ins));set("y-ltax","− "+money(lt));set("y-itax","− "+money(itax));
-    document.getElementById("y-net").innerHTML="<b>"+money(net)+"</b>";
-    set("y-ppm",money(price/area));set("y-npm",money(net/area));
-    document.getElementById("y-pay").innerHTML="<b>"+(net>0?(price/net).toFixed(1)+" years":"never pays back")+"</b>";
-    set("y-payad",ad>0?(100/ad).toFixed(1)+" years":"—");
-  }
-  mode.addEventListener("change",function(){
-    var m=document.getElementById("y-mgmt"),u=document.getElementById("y-util");
-    if(mode.value==="long"){ if(m.value==="30") m.value="10"; if(u.value==="30000") u.value="0"; }
-    else { if(m.value==="10") m.value="30"; if(u.value==="0") u.value="30000"; }
-  });
-  document.querySelectorAll("#yc input,#yc select").forEach(function(e){e.addEventListener("input",y);e.addEventListener("change",y);});
-  y();
-})();
-</script>
-  </div>
-  <p id="fn-how-invest" class="prose" style="font-size:.88rem;color:var(--muted);border-top:1px solid var(--line);padding-top:.6rem;margin-top:1.2rem">⁴ <b>How the calculator works.</b> 1) Rental revenue: for daily rentals, average nightly rate × 365 days × occupancy; for monthly rentals, rent per month × number of months. 2) The management company fee is deducted from revenue. 3) The owner's costs are deducted: common area fee (rate per m² × area × 12 months), electricity and utilities, repairs (a percentage of the purchase price), insurance and land and building tax (0.02% of the purchase price). 4) Tax on rental income is deducted: for a non-resident, 15% of the amount paid out by the management company; for a resident, the progressive scale applied to 70% of that amount (30% is the standard expense deduction). 5) What remains is net income for the year. Net yield = net income ÷ purchase price. Effective payback = purchase price ÷ net income per year; advertised payback = 100 ÷ advertised yield.</p>
 </section>
 
 </main>

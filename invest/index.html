@@ -310,90 +310,10 @@ footer{border-top:1px solid var(--line);background:var(--card)}
 
 
   <div class="prose">
-  <h2 id="calc-yield">Калькулятор окупаемости<sup><a href="#fn-payback" style="text-decoration:none;color:inherit">²</a></sup>: эффективная<sup><a href="#fn-effective" style="text-decoration:none;color:inherit">³</a></sup> vs рекламная</h2>
-  <p>Подставьте цифры из предложения застройщика или управляющей компании. Значения по умолчанию — только пример, замените их своими.</p>
+  <h2 id="calc-yield">Калькулятор окупаемости: эффективная vs рекламная</h2>
+  <p>Окупаемость — эффективную, по чистому доходу после всех расходов и налогов, и рекламную, по обещаниям застройщика, — а вместе с ней полную доходность сделки с покупкой, арендой и продажей считает калькулятор доходности сделки. Там же — промпт для ИИ.</p>
+  <p><a href="../yield/" style="display:inline-block;margin-top:.4rem;font-weight:600;padding:10px 18px;border-radius:8px;background:#2e9e4f;color:#fff;text-decoration:none">Открыть калькулятор доходности →</a></p>
   </div>
-  <div class="calc" id="yc">
-    <div>
-      <div class="f"><label for="y-price">Цена покупки, бат</label><input id="y-price" type="number" inputmode="numeric" min="0" step="100000" value="6000000"></div>
-      <div class="f"><label for="y-area">Площадь, м²</label><input id="y-area" type="number" inputmode="numeric" min="1" step="1" value="35"></div>
-      <div class="f"><label for="y-mode">Как сдаёте</label><select id="y-mode"><option value="short">Посуточно (нужна гостиничная лицензия)</option><option value="long">Помесячно, от 30 дней</option></select></div>
-      <div class="f y-short"><label for="y-adr">Средняя цена ночи (ADR), бат</label><input id="y-adr" type="number" inputmode="numeric" min="0" step="100" value="2500"></div>
-      <div class="f y-short"><label for="y-occ">Загрузка за год, %</label><input id="y-occ" type="number" min="0" max="100" step="1" value="60"><span class="hint">Средняя за год, с учётом низкого сезона</span></div>
-      <div class="f y-long" hidden><label for="y-rent">Аренда в месяц, бат</label><input id="y-rent" type="number" inputmode="numeric" min="0" step="1000" value="20000"></div>
-      <div class="f y-long" hidden><label for="y-months">Месяцев сдано за год</label><input id="y-months" type="number" min="0" max="12" step="1" value="11"></div>
-      <div class="f"><label for="y-mgmt">Комиссия управляющей компании, % от выручки</label><input id="y-mgmt" type="number" min="0" max="100" step="1" value="30"></div>
-      <div class="f"><label for="y-cam">Плата за общее имущество, бат за м² в месяц</label><input id="y-cam" type="number" min="0" step="5" value="60"></div>
-      <div class="f"><label for="y-util">Электричество и коммунальные на собственнике, бат в год</label><input id="y-util" type="number" inputmode="numeric" min="0" step="1000" value="30000"><span class="hint">При помесячной аренде обычно платит арендатор</span></div>
-      <div class="f"><label for="y-rep">Ремонт и обновление, % от цены в год</label><input id="y-rep" type="number" min="0" step="0.1" value="1"></div>
-      <div class="f"><label for="y-ins">Страховка и прочее, бат в год</label><input id="y-ins" type="number" inputmode="numeric" min="0" step="1000" value="5000"></div>
-      <div class="f"><label for="y-tax">Налог с аренды</label><select id="y-tax"><option value="nr">Нерезидент: удержание 15% с выплат</option><option value="r">Резидент: по шкале, вычет 30%</option></select></div>
-      <div class="f"><label for="y-ad">Доходность из рекламы, % (для сравнения)</label><input id="y-ad" type="number" min="0" step="0.5" value="8"></div>
-    </div>
-    <div class="res" aria-live="polite">
-      <div style="color:var(--muted);font-size:.9rem">Чистая доходность в год</div>
-      <div class="big num" id="y-net-pct">0%</div>
-      <div style="margin:.2rem 0 .8rem;color:var(--muted)" id="y-vs">—</div>
-      <div class="row"><span>Выручка от аренды</span><span id="y-gross">0</span></div>
-      <div class="row"><span>Комиссия управляющей компании</span><span id="y-fee">0</span></div>
-      <div class="row"><span>Плата за общее имущество</span><span id="y-camv">0</span></div>
-      <div class="row"><span>Электричество и коммунальные</span><span id="y-utilv">0</span></div>
-      <div class="row"><span>Ремонт и обновление</span><span id="y-repv">0</span></div>
-      <div class="row"><span>Страховка и прочее</span><span id="y-insv">0</span></div>
-      <div class="row"><span>Налог на землю и строения (≈0,02%)</span><span id="y-ltax">0</span></div>
-      <div class="row"><span>Налог с дохода от аренды</span><span id="y-itax">0</span></div>
-      <div class="row"><span><b>Чистый доход за год</b></span><span id="y-net"><b>0</b></span></div>
-      <div class="row"><span>Цена за м²</span><span id="y-ppm">0</span></div>
-      <div class="row"><span>Чистый доход за м² в год</span><span id="y-npm">0</span></div>
-      <div class="row"><span><b>Окупаемость эффективная<sup><a href="#fn-effective" style="text-decoration:none;color:inherit">³</a></sup></b></span><span id="y-pay"><b>—</b></span></div>
-      <div class="row"><span>Окупаемость рекламная</span><span id="y-payad">—</span></div>
-    </div>
-  </div>
-  <p class="prose" style="font-size:.88rem;color:var(--muted)">Расчёт упрощённый<sup><a href="#fn-how-invest" style="text-decoration:none;color:inherit">⁴</a></sup>. Налог резидента посчитан только с дохода от аренды, без других доходов и личных вычетов. Налог на землю и строения посчитан от цены покупки, а не от кадастровой оценки. Не учтены рост цены, курс валют и расходы на выход — их можно посчитать на странице <a href="../exit/">«Продажа и выход»</a>.</p>
-  <p id="fn-payback" class="prose" style="font-size:.88rem;color:var(--muted);border-top:1px solid var(--line);padding-top:.6rem;margin-top:1.2rem">² Окупаемость (срок окупаемости, payback period) — за сколько лет доход от объекта вернёт вложенную сумму: цена покупки ÷ доход за год. Эффективная окупаемость считается от чистого дохода, то есть после комиссии управляющей компании, платы за общее имущество, коммунальных, ремонта, страховки и налогов. Рекламная — от доходности, которую обещает застройщик или агент: 100 ÷ доходность из рекламы. Рост цены объекта, инфляция и расходы на выход здесь не учитываются.</p>
-  <p id="fn-effective" class="prose" style="font-size:.88rem;color:var(--muted);border-top:1px solid var(--line);padding-top:.6rem;margin-top:1.2rem">³ Эффективная — здесь значит расчётная: окупаемость, рассчитанная по чистому доходу, который реально остаётся у собственника после всех расходов и налогов. Рекламная — рассчитанная по доходности, которую обещают застройщик или агент. Это не стандартный экономический термин, а обозначение, принятое на этом сайте; в экономике для этого показателя используют термин «срок окупаемости».</p>
-
-  <div class="prose">
-<script>
-(function(){
-  var fmt=new Intl.NumberFormat("ru-RU",{maximumFractionDigits:0});
-  function n(id){var x=parseFloat(document.getElementById(id).value);return isFinite(x)&&x>0?x:0;}
-  function set(id,v){document.getElementById(id).textContent=v;}
-  function money(v){return fmt.format(Math.round(v))+" ฿";}
-  function scale(net,first){var B=[[150000,first],[300000,.05],[500000,.10],[750000,.15],[1000000,.20],[2000000,.25],[5000000,.30],[Infinity,.35]],t=0,p=0;
-    for(var i=0;i<B.length;i++){var s=Math.max(0,Math.min(net,B[i][0])-p);t+=s*B[i][1];p=B[i][0];if(net<=p)break;}return t;}
-  // доходность
-  var mode=document.getElementById("y-mode");
-  function y(){
-    var short=mode.value==="short";
-    document.querySelectorAll("#yc .y-short").forEach(function(e){e.hidden=!short;});
-    document.querySelectorAll("#yc .y-long").forEach(function(e){e.hidden=short;});
-    var price=n("y-price"),area=n("y-area")||1;
-    var gross=short?n("y-adr")*365*Math.min(n("y-occ"),100)/100:n("y-rent")*Math.min(n("y-months"),12);
-    var fee=gross*Math.min(n("y-mgmt"),100)/100, own=gross-fee;
-    var cam=n("y-cam")*area*12, util=n("y-util"), rep=price*n("y-rep")/100, ins=n("y-ins"), lt=price*0.0002;
-    var itax=document.getElementById("y-tax").value==="nr"?own*0.15:scale(own*0.7,0);
-    var net=own-cam-util-rep-ins-lt-itax, pct=price?net/price*100:0, ad=n("y-ad");
-    set("y-net-pct",pct.toFixed(1).replace(".",",")+"%");
-    set("y-vs",ad?("В рекламе "+String(ad).replace(".",",")+"% — разница "+(ad-pct).toFixed(1).replace(".",",")+" п. п."):"—");
-    set("y-gross",money(gross));set("y-fee","− "+money(fee));set("y-camv","− "+money(cam));set("y-utilv","− "+money(util));
-    set("y-repv","− "+money(rep));set("y-insv","− "+money(ins));set("y-ltax","− "+money(lt));set("y-itax","− "+money(itax));
-    document.getElementById("y-net").innerHTML="<b>"+money(net)+"</b>";
-    set("y-ppm",money(price/area));set("y-npm",money(net/area));
-    document.getElementById("y-pay").innerHTML="<b>"+(net>0?(price/net).toFixed(1).replace(".",",")+" лет":"не окупается")+"</b>";
-    set("y-payad",ad>0?(100/ad).toFixed(1).replace(".",",")+" лет":"—");
-  }
-  mode.addEventListener("change",function(){
-    var m=document.getElementById("y-mgmt"),u=document.getElementById("y-util");
-    if(mode.value==="long"){ if(m.value==="30") m.value="10"; if(u.value==="30000") u.value="0"; }
-    else { if(m.value==="10") m.value="30"; if(u.value==="0") u.value="30000"; }
-  });
-  document.querySelectorAll("#yc input,#yc select").forEach(function(e){e.addEventListener("input",y);e.addEventListener("change",y);});
-  y();
-})();
-</script>
-  </div>
-  <p id="fn-how-invest" class="prose" style="font-size:.88rem;color:var(--muted);border-top:1px solid var(--line);padding-top:.6rem;margin-top:1.2rem">⁴ <b>Как работает калькулятор.</b> 1) Выручка от аренды: посуточно — средняя цена ночи × 365 дней × заполняемость; помесячно — аренда в месяц × число месяцев. 2) Из выручки вычитается комиссия управляющей компании. 3) Вычитаются расходы владельца: плата за общее имущество (ставка за м² × площадь × 12 месяцев), электричество и коммунальные услуги, ремонт (процент от цены покупки), страховка и налог на землю и строения (0,02% от цены покупки). 4) Вычитается налог на доход от аренды: для нерезидента — 15% от суммы, которую выплачивает управляющая компания; для резидента — прогрессивная шкала к 70% этой суммы (30% — стандартный вычет расходов). 5) Чистый доход за год — то, что осталось. Чистая доходность = чистый доход ÷ цена покупки. Эффективная окупаемость = цена покупки ÷ чистый доход за год, рекламная окупаемость = 100 ÷ рекламная доходность.</p>
 </section>
 
 </main>

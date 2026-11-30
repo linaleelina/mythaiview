@@ -306,90 +306,10 @@ footer{border-top:1px solid var(--line);background:var(--card)}
   </div>
 
   <div class="prose">
-  <h2 id="calc-yield">回本期计算器<sup><a href="#fn-payback" style="text-decoration:none;color:inherit">²</a></sup>：实际<sup><a href="#fn-effective" style="text-decoration:none;color:inherit">³</a></sup>与广告对比</h2>
-  <p>请输入开发商或物业管理公司报价中的数字。默认数值仅为示例，请替换为您自己的数据。</p>
+  <h2 id="calc-yield">回本期计算器：实际与广告对比</h2>
+  <p>回本期——按扣除所有费用和税后的净收入计算的实际回本期，以及按开发商承诺计算的广告回本期——以及包括购买、出租和出售在内的完整交易收益，均由交易收益计算器计算。那里还有AI提示词。</p>
+  <p><a href="../yield/" style="display:inline-block;margin-top:.4rem;font-weight:600;padding:10px 18px;border-radius:8px;background:#2e9e4f;color:#fff;text-decoration:none">打开交易收益计算器 →</a></p>
   </div>
-  <div class="calc" id="yc">
-    <div>
-      <div class="f"><label for="y-price">购买价格，泰铢</label><input id="y-price" type="number" inputmode="numeric" min="0" step="100000" value="6000000"></div>
-      <div class="f"><label for="y-area">面积，平方米</label><input id="y-area" type="number" inputmode="numeric" min="1" step="1" value="35"></div>
-      <div class="f"><label for="y-mode">出租方式</label><select id="y-mode"><option value="short">按日出租（需要酒店执照）</option><option value="long">按月出租，30天或以上</option></select></div>
-      <div class="f y-short"><label for="y-adr">平均每晚房价（ADR），泰铢</label><input id="y-adr" type="number" inputmode="numeric" min="0" step="100" value="2500"></div>
-      <div class="f y-short"><label for="y-occ">全年入住率，%</label><input id="y-occ" type="number" min="0" max="100" step="1" value="60"><span class="hint">全年平均值，包括淡季</span></div>
-      <div class="f y-long" hidden><label for="y-rent">月租金，泰铢</label><input id="y-rent" type="number" inputmode="numeric" min="0" step="1000" value="20000"></div>
-      <div class="f y-long" hidden><label for="y-months">每年出租月数</label><input id="y-months" type="number" min="0" max="12" step="1" value="11"></div>
-      <div class="f"><label for="y-mgmt">物业管理公司佣金，占收入的%</label><input id="y-mgmt" type="number" min="0" max="100" step="1" value="30"></div>
-      <div class="f"><label for="y-cam">公共区域费，每平方米每月泰铢</label><input id="y-cam" type="number" min="0" step="5" value="60"></div>
-      <div class="f"><label for="y-util">业主承担的电费和水电杂费，每年泰铢</label><input id="y-util" type="number" inputmode="numeric" min="0" step="1000" value="30000"><span class="hint">按月出租时通常由租户支付</span></div>
-      <div class="f"><label for="y-rep">维修和翻新，每年占房价的%</label><input id="y-rep" type="number" min="0" step="0.1" value="1"></div>
-      <div class="f"><label for="y-ins">保险及其他，每年泰铢</label><input id="y-ins" type="number" inputmode="numeric" min="0" step="1000" value="5000"></div>
-      <div class="f"><label for="y-tax">租金税</label><select id="y-tax"><option value="nr">非居民：从付款中代扣15%</option><option value="r">居民：按税率表，扣除30%</option></select></div>
-      <div class="f"><label for="y-ad">广告收益率，%（用于对比）</label><input id="y-ad" type="number" min="0" step="0.5" value="8"></div>
-    </div>
-    <div class="res" aria-live="polite">
-      <div style="color:var(--muted);font-size:.9rem">每年净收益率</div>
-      <div class="big num" id="y-net-pct">0%</div>
-      <div style="margin:.2rem 0 .8rem;color:var(--muted)" id="y-vs">—</div>
-      <div class="row"><span>租金收入</span><span id="y-gross">0</span></div>
-      <div class="row"><span>物业管理公司佣金</span><span id="y-fee">0</span></div>
-      <div class="row"><span>公共区域费</span><span id="y-camv">0</span></div>
-      <div class="row"><span>电费和水电杂费</span><span id="y-utilv">0</span></div>
-      <div class="row"><span>维修和翻新</span><span id="y-repv">0</span></div>
-      <div class="row"><span>保险及其他</span><span id="y-insv">0</span></div>
-      <div class="row"><span>土地和建筑物税（≈0.02%）</span><span id="y-ltax">0</span></div>
-      <div class="row"><span>租金所得税</span><span id="y-itax">0</span></div>
-      <div class="row"><span><b>全年净收入</b></span><span id="y-net"><b>0</b></span></div>
-      <div class="row"><span>每平方米价格</span><span id="y-ppm">0</span></div>
-      <div class="row"><span>每平方米每年净收入</span><span id="y-npm">0</span></div>
-      <div class="row"><span><b>实际回本期<sup><a href="#fn-effective" style="text-decoration:none;color:inherit">³</a></sup></b></span><span id="y-pay"><b>—</b></span></div>
-      <div class="row"><span>广告回本期</span><span id="y-payad">—</span></div>
-    </div>
-  </div>
-  <p class="prose" style="font-size:.88rem;color:var(--muted)">简化计算<sup><a href="#fn-how-invest" style="text-decoration:none;color:inherit">⁴</a></sup>。居民税款只按租金收入计算，不含其他收入或个人扣除。土地和建筑物税按购买价格计算，而不是按评估价值。不含房价上涨、汇率和退出成本；退出成本可以在<a href="../exit/">“出售与退出”</a>页面计算。</p>
-  <p id="fn-payback" class="prose" style="font-size:.88rem;color:var(--muted);border-top:1px solid var(--line);padding-top:.6rem;margin-top:1.2rem">² 回本期（payback period）是指房产收入需要多少年才能收回投入的金额：购买价格 ÷ 年收入。实际回本期按净收入计算，即扣除物业管理公司佣金、公共区域费、水电杂费、维修、保险和税款之后。广告回本期按开发商或中介承诺的收益率计算：100 ÷ 广告收益率。这里不包括房价上涨、通货膨胀和退出成本。</p>
-  <p id="fn-effective" class="prose" style="font-size:.88rem;color:var(--muted);border-top:1px solid var(--line);padding-top:.6rem;margin-top:1.2rem">³ 这里的“实际”是指测算的：按扣除所有费用和税款后业主实际留存的净收入计算的回本期。“广告”是指按开发商或中介承诺的收益率计算。这不是标准的经济学术语，而是本网站使用的标签；在经济学中这一指标称为“回本期”。</p>
-
-  <div class="prose">
-<script>
-(function(){
-  var fmt=new Intl.NumberFormat("zh-CN",{maximumFractionDigits:0});
-  function n(id){var x=parseFloat(document.getElementById(id).value);return isFinite(x)&&x>0?x:0;}
-  function set(id,v){document.getElementById(id).textContent=v;}
-  function money(v){return fmt.format(Math.round(v))+" ฿";}
-  function scale(net,first){var B=[[150000,first],[300000,.05],[500000,.10],[750000,.15],[1000000,.20],[2000000,.25],[5000000,.30],[Infinity,.35]],t=0,p=0;
-    for(var i=0;i<B.length;i++){var s=Math.max(0,Math.min(net,B[i][0])-p);t+=s*B[i][1];p=B[i][0];if(net<=p)break;}return t;}
-  // доходность
-  var mode=document.getElementById("y-mode");
-  function y(){
-    var short=mode.value==="short";
-    document.querySelectorAll("#yc .y-short").forEach(function(e){e.hidden=!short;});
-    document.querySelectorAll("#yc .y-long").forEach(function(e){e.hidden=short;});
-    var price=n("y-price"),area=n("y-area")||1;
-    var gross=short?n("y-adr")*365*Math.min(n("y-occ"),100)/100:n("y-rent")*Math.min(n("y-months"),12);
-    var fee=gross*Math.min(n("y-mgmt"),100)/100, own=gross-fee;
-    var cam=n("y-cam")*area*12, util=n("y-util"), rep=price*n("y-rep")/100, ins=n("y-ins"), lt=price*0.0002;
-    var itax=document.getElementById("y-tax").value==="nr"?own*0.15:scale(own*0.7,0);
-    var net=own-cam-util-rep-ins-lt-itax, pct=price?net/price*100:0, ad=n("y-ad");
-    set("y-net-pct",pct.toFixed(1)+"%");
-    set("y-vs",ad?("宣传收益率"+String(ad)+"%，相差"+(ad-pct).toFixed(1)+"个百分点"):"—");
-    set("y-gross",money(gross));set("y-fee","− "+money(fee));set("y-camv","− "+money(cam));set("y-utilv","− "+money(util));
-    set("y-repv","− "+money(rep));set("y-insv","− "+money(ins));set("y-ltax","− "+money(lt));set("y-itax","− "+money(itax));
-    document.getElementById("y-net").innerHTML="<b>"+money(net)+"</b>";
-    set("y-ppm",money(price/area));set("y-npm",money(net/area));
-    document.getElementById("y-pay").innerHTML="<b>"+(net>0?(price/net).toFixed(1)+"年":"永远无法回本")+"</b>";
-    set("y-payad",ad>0?(100/ad).toFixed(1)+"年":"—");
-  }
-  mode.addEventListener("change",function(){
-    var m=document.getElementById("y-mgmt"),u=document.getElementById("y-util");
-    if(mode.value==="long"){ if(m.value==="30") m.value="10"; if(u.value==="30000") u.value="0"; }
-    else { if(m.value==="10") m.value="30"; if(u.value==="0") u.value="30000"; }
-  });
-  document.querySelectorAll("#yc input,#yc select").forEach(function(e){e.addEventListener("input",y);e.addEventListener("change",y);});
-  y();
-})();
-</script>
-  </div>
-  <p id="fn-how-invest" class="prose" style="font-size:.88rem;color:var(--muted);border-top:1px solid var(--line);padding-top:.6rem;margin-top:1.2rem">⁴ <b>计算器如何运作。</b>1）租金收入：按日出租为平均每晚房价 × 365天 × 入住率；按月出租为月租金 × 月数。2）从收入中扣除物业管理公司佣金。3）扣除业主的费用：公共区域费（每平方米费率 × 面积 × 12个月）、电费和水电杂费、维修（购买价格的一定比例）、保险以及土地和建筑物税（购买价格的0.02%）。4）扣除租金所得税：非居民为物业管理公司支付金额的15%；居民为对该金额的70%适用累进税率表（30%为标准费用扣除）。5）剩余部分即为全年净收入。净收益率 = 净收入 ÷ 购买价格。实际回本期 = 购买价格 ÷ 年净收入；广告回本期 = 100 ÷ 广告收益率。</p>
 </section>
 
 </main>

@@ -334,7 +334,7 @@ IRR：使所有按月现金流折现后合计为零的月利率；年化IRR = (1
 回答格式
 1. 第一行给出年化IRR和结论。
 2. 购房总成本明细。
-3. 第一个完整出租年：收入、费用、税、净收入；扣除费用前收入占价格的%；全部投入的净收益率。
+3. 第一个完整出租年：收入、费用、税、净收入；扣除费用前收入占价格的%；全部投入的净收益率；实际回本期 = 全部投入 ÷ 第一年净收入，广告回本期 = 100 ÷ 宣传册收益率。
 4. 如果宣传册写明了收益率，请比较：“宣传册为X%，计算结果扣除费用前为Y%，净收益为Z%”，并解释差异原因。
 5. 出售：价格、各项税费、佣金、到手金额。
 6. 整个期限合计：投入、收回、利润、ROI。
@@ -396,7 +396,7 @@ IRR：使所有按月现金流折现后合计为零的月利率；年化IRR = (1
   <div id="y-mini" role="button"></div>
   <div class="prose">
   <h2 id="yield-how">计算方法</h2>
-  <ul><li>付款：首付立即支付，然后在交房前等额支付，余款在交房时支付。过户费、维修基金和家具在交房时支付。费率见<a href="../buying/">“购买与费用”</a>页面。</li><li>交房后下个月开始出租。短租：旺季181晚，淡季184晚；自住晚数从旺季中扣除。业主收入为扣除平台佣金和运营方分成后的金额。</li><li>租金收入税按<a href="../renting/">“出租”</a>页面的规定：非居民由付款方预扣15%；按累进税率时扣除30%标准费用，且在泰国无其他收入。</li><li>出售：按价格和评估价中较高者缴纳3.3%特别营业税或0.5%印花税，按房产公式计算所得税，以及过户费和中介佣金——与<a href="../exit/">“出售与退出”</a>页面的计算器相同。计税持有期从交房开始计算。</li><li>IRR是使所有按月付款和收款合计为零的利率。可以将其与存款或债券比较：如果更低，投资房产就不值得承担其风险。</li></ul>
+  <ul><li>付款：首付立即支付，然后在交房前等额支付，余款在交房时支付。过户费、维修基金和家具在交房时支付。费率见<a href="../buying/">“购买与费用”</a>页面。</li><li>交房后下个月开始出租。短租：旺季181晚，淡季184晚；自住晚数从旺季中扣除。业主收入为扣除平台佣金和运营方分成后的金额。</li><li>租金收入税按<a href="../renting/">“出租”</a>页面的规定：非居民由付款方预扣15%；按累进税率时扣除30%标准费用，且在泰国无其他收入。</li><li>出售：按价格和评估价中较高者缴纳3.3%特别营业税或0.5%印花税，按房产公式计算所得税，以及过户费和中介佣金——与<a href="../exit/">“出售与退出”</a>页面的计算器相同。计税持有期从交房开始计算。</li><li>实际回本期 = 购房总投入 ÷ 第一个完整出租年的净收入：净收入需要多少年才能收回投入，不考虑涨价和出售。广告回本期 = 100 ÷ 宣传册中的收益率——即广告所承诺的年数。这里的“实际”是指测算的：这不是标准的经济学术语，而是本网站使用的标签；在经济学中这一指标称为回本期（payback period）。</li><li>IRR是使所有按月付款和收款合计为零的利率。可以将其与存款或债券比较：如果更低，投资房产就不值得承担其风险。</li></ul>
   <h2 id="yield-not">计算器未考虑的内容</h2>
   <ul><li>汇率：以泰铢计算的收益可能与以您本国货币计算的收益不同。</li><li>贷款及其利息。</li><li>在您的税务居住国对这笔收入征收的税。</li><li>超出所填入住率的空置期以及大修。</li><li>出售租赁产权和交房前转让合同的所得税——按一般规定纳税。</li></ul>
   <p style="font-size:.88rem;color:var(--muted)">本计算器是学习工具：它展示数字如何构成结果，但不能替代财务、税务或法律咨询。请在交易日期按官方来源核实税费费率。</p>
@@ -414,7 +414,7 @@ IRR：使所有按月现金流折现后合计为零的月利率；年化IRR = (1
   </div>
 </footer>
 
-<script>window.YS={"needPrice": "请输入购买价格。", "tooShort": "持有期短于施工期", "tooShortNote": "交房前出售属于合同转让：其收入按一般规定纳税，计算器不计算。请延长持有期或减少距交房的月数。", "irrL": "内部收益率（IRR）", "perYear": "每年", "vLoss": "在所选期限内无法收回投资", "vBelow": "收益低于其他投资（{b}）：即使是好房产也可能是坏交易", "vThin": "收益仅略高于其他投资（{b}）——请考虑施工、运营方和出售的风险", "vAbove": "收益比其他投资（{b}）高{d}个百分点", "hBuy": "购房总成本", "rPrice": "价格", "rFee": "2%过户费（买方承担部分）", "rFeeL": "租赁登记1%＋印花税0.1%（买方承担部分）", "rSink": "维修基金", "rFurn": "家具和装修", "rOther": "其他费用", "rTotal": "购房总投入", "hY1": "第一个完整出租年", "rRev": "业主收入", "rCost": "费用", "rTax": "税", "rNet": "净收入", "rGross": "扣除费用前收入，占价格%", "rNetY": "总投入的净收益率", "booklet": "宣传册承诺{bk}。按您的数据，业主扣除费用前获得价格的{g}，按全部投入计算净得{n}。", "hSale": "{n}年后出售", "rSp": "出售价格", "rSbt": "特别营业税3.3%", "rStamp": "印花税0.5%", "rStampL": "印花税0.1%", "rWht": "卖方所得税", "whtLh": "按一般规定，不计算", "rFeeS": "过户费（卖方承担部分）", "rAg": "中介佣金", "rNetp": "您实际到手", "hAll": "整个期限合计", "rInv": "总投入", "rGot": "总收回", "rProfit": "利润", "rRoi": "整个期限的ROI", "mini": "IRR 每年{i} · 净收益{n} — 查看结果 ↓", "tbl": "逐年现金流", "tY": "年", "tPay": "付款", "tRent": "租金", "tSale": "出售", "tCum": "累计"};window.YLOC="zh-CN";
+<script>window.YS={"needPrice": "请输入购买价格。", "tooShort": "持有期短于施工期", "tooShortNote": "交房前出售属于合同转让：其收入按一般规定纳税，计算器不计算。请延长持有期或减少距交房的月数。", "irrL": "内部收益率（IRR）", "perYear": "每年", "vLoss": "在所选期限内无法收回投资", "vBelow": "收益低于其他投资（{b}）：即使是好房产也可能是坏交易", "vThin": "收益仅略高于其他投资（{b}）——请考虑施工、运营方和出售的风险", "vAbove": "收益比其他投资（{b}）高{d}个百分点", "hBuy": "购房总成本", "rPrice": "价格", "rFee": "2%过户费（买方承担部分）", "rFeeL": "租赁登记1%＋印花税0.1%（买方承担部分）", "rSink": "维修基金", "rFurn": "家具和装修", "rOther": "其他费用", "rTotal": "购房总投入", "hY1": "第一个完整出租年", "rRev": "业主收入", "rCost": "费用", "rTax": "税", "rNet": "净收入", "rGross": "扣除费用前收入，占价格%", "rNetY": "总投入的净收益率", "rPayE": "实际回本期", "rPayA": "广告回本期", "yrs": "{n}年", "never": "无法回本", "booklet": "宣传册承诺{bk}。按您的数据，业主扣除费用前获得价格的{g}，按全部投入计算净得{n}。", "hSale": "{n}年后出售", "rSp": "出售价格", "rSbt": "特别营业税3.3%", "rStamp": "印花税0.5%", "rStampL": "印花税0.1%", "rWht": "卖方所得税", "whtLh": "按一般规定，不计算", "rFeeS": "过户费（卖方承担部分）", "rAg": "中介佣金", "rNetp": "您实际到手", "hAll": "整个期限合计", "rInv": "总投入", "rGot": "总收回", "rProfit": "利润", "rRoi": "整个期限的ROI", "mini": "IRR 每年{i} · 净收益{n} — 查看结果 ↓", "tbl": "逐年现金流", "tY": "年", "tPay": "付款", "tRent": "租金", "tSale": "出售", "tCum": "累计"};window.YLOC="zh-CN";
 (function(){
   var S=window.YS,LOC=window.YLOC;
   var fmt=new Intl.NumberFormat(LOC,{maximumFractionDigits:0});
@@ -432,6 +432,7 @@ IRR：使所有按月现金流折现后合计为零的月利率；年化IRR = (1
     for(var k=0;k<200;k++){var m=(lo+hi)/2,fm=npv(m);if(flo*fm<=0){hi=m;fhi=fm;}else{lo=m;flo=fm;}}
     return (lo+hi)/2;
   }
+  function dec(x){var s=x.toFixed(1);return LOC==="ru-RU"?s.replace(".",","):s;}
   function row(l,v,b){return '<div class="row"><span>'+(b?"<b>"+l+"</b>":l)+'</span><span>'+(b?"<b>"+v+"</b>":v)+'</span></div>';}
   function calc(){
     var mode=g("y-mode").value,tx=g("y-tax").value,lh=g("y-own").value==="lh";
@@ -481,7 +482,7 @@ IRR：使所有按月现金流折现后合计为零的月利率；年化IRR = (1
       '<div style="margin:.2rem 0 .8rem;color:'+col+';font-weight:600">'+vd+'</div>';
     h+='<div class="yh">'+S.hBuy+'</div>'+row(S.rPrice,money(price))+row(lh?S.rFeeL:S.rFee,money(feeB))+row(S.rSink,money(sink))+row(S.rFurn,money(furn))+row(S.rOther,money(other))+row(S.rTotal,money(total),1);
     h+='<div class="yh">'+S.hY1+'</div>'+row(S.rRev,money(y1.R))+row(S.rCost,"−"+money(y1.C))+row(S.rTax,"−"+money(y1.X))+row(S.rNet,money(y1.N),1)+
-      row(S.rGross,pct(y1.R/price))+row(S.rNetY,pct(y1.N/total),1);
+      row(S.rGross,pct(y1.R/price))+row(S.rNetY,pct(y1.N/total),1)+row(S.rPayE,y1.N>0?S.yrs.replace("{n}",dec(total/y1.N)):S.never,1)+(bk>0?row(S.rPayA,S.yrs.replace("{n}",dec(1/bk))):"");
     if(bk>0)h+='<div style="font-size:.9rem;margin:.4rem 0;padding:.5rem .7rem;border-radius:8px;background:#fff6e5">'+S.booklet.replace("{bk}",pct(bk)).replace("{g}",pct(y1.R/price)).replace("{n}",pct(y1.N/total))+'</div>';
     h+='<div class="yh">'+S.hSale.replace("{n}",String(hold).replace(".",LOC==="ru-RU"?",":"."))+'</div>'+row(S.rSp,money(sp))+
       (lh?"":row(ex?S.rStamp:S.rSbt,"−"+money(ex?stamp:sbt)))+(lh?row(S.rStampL,"−"+money(stamp)):"")+
