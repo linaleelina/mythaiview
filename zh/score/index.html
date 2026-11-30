@@ -200,6 +200,7 @@ footer{border-top:1px solid var(--line);background:var(--card)}
 <link rel="alternate" hreflang="en" href="https://mythaiview.ru/en/score/">
 <link rel="alternate" hreflang="zh-Hans" href="https://mythaiview.ru/zh/score/">
 <link rel="alternate" hreflang="x-default" href="https://mythaiview.ru/score/">
+<style>#sc .s-row input{padding:8px 4px;text-align:center}@media(max-width:560px){#sc .s-head,#sc .s-row{grid-template-columns:minmax(0,1fr) 44px 44px 44px 44px!important;gap:4px!important}#sc .s-row input{padding:8px 3px}#sc .s-row label{font-size:.92rem!important}}</style>
 </head>
 <body>
 <header class="top">
@@ -292,6 +293,8 @@ footer{border-top:1px solid var(--line);background:var(--card)}
   <p><b>如何评分。</b> 每项标准按1到10分评分：1–2分——严重不足；3–4分——低于市场水平；5–6分——符合市场水平；7–8分——优于大多数竞争对手；9–10分——具有突出优势。总评分等于各项得分乘以权重之和： <b>S = Σ（权重 × 得分）/ 100</b>。例如，地段得8分、权重20%，计入总分1.6分。</p>
   <p class="rule-box"><b>规则1：</b> 总分高也弥补不了致命缺陷。一处房产可能得到8.5分（满分10分），却存在未解决的法律问题——这样的房产不能推荐购买。</p>
   <p class="rule-box"><b>规则2：</b> 权重取决于投资策略。用于出租时，地段、价格和管理最重要；用于转售时——价格、流动性和地段；用于长期保值时——法律清晰度、地段和开发商；用于自住时——地段、人体工学和施工质量。</p>
+  <p class="rule-box"><b>规则3——法律准入：</b>评估分两个阶段。首先是准入：如果发现重大法律风险——土地权利存疑、缺少必要许可、无法合法登记产权——该房产即为“未通过准入”，不计算总分，即使其他标准能得9分。只有通过准入的房产才按七项标准评分；此时法律清晰度的权重反映的是已确认干净的产权质量：永久产权或租赁产权、配额、EIA、合同条款。</p>
+  <p class="rule-box"><b>规则4——可信度：</b>同样是8分，如果一处房产经过文件核查，另一处只根据宣传资料打分，含义并不相同。因此请为每项得分标明依据：<b>A</b>——文件和独立核查；<b>B</b>——部分证实，有独立来源；<b>C</b>——主要依据开发商的说法；<b>D</b>——营销承诺。模型会在总分旁显示整体可信度。缺少信息不等于中等分数：没有数据时请谨慎打分并标为D。</p>
   <p>选择策略并为您的房产打分，模型会计算总分。各策略的权重仅供参考，您可以修改。</p>
   </div>
   <div class="prose">
@@ -441,13 +444,14 @@ footer{border-top:1px solid var(--line);background:var(--card)}
         <option value="live">自住</option>
       </select></div>
       <div id="s-basenote" style="font-size:.88rem;color:var(--muted);margin:-4px 0 8px">（目标尚未确定）</div>
-      <div class="s-head" style="display:grid;grid-template-columns:minmax(0,1fr) 60px 60px 60px;gap:8px;font-size:.82rem;color:var(--muted);margin-bottom:4px"><span>标准</span><span>得分</span><span>权重，%</span><span>加权分</span></div>
+      <div class="s-head" style="display:grid;grid-template-columns:minmax(0,1fr) 56px 56px 56px 54px;gap:6px;font-size:.82rem;color:var(--muted);margin-bottom:4px"><span>标准</span><span>得分</span><span>权重，%</span><span>加权分</span><span title="A / B / C / D">可信度</span></div>
       <div id="s-rows"></div>
       <div class="f chk" style="margin-top:6px"><input type="checkbox" id="s-stop"><label for="s-stop" style="font-weight:400">存在未解决的法律问题（一票否决）</label></div>
     </div>
     <div class="res" aria-live="polite">
       <div class="big num" id="s-total" style="line-height:1.2;margin-top:-14px">0</div>
       <div style="color:var(--muted);font-size:.9rem">（房产总评分）</div>
+      <div id="s-rel" style="font-size:.9rem;margin:.15rem 0 .1rem"></div>
       <div style="margin:.2rem 0 .2rem" id="s-verdict">—</div>
       <div style="font-size:.88rem;color:var(--muted);margin-bottom:.8rem">高分是购买的必要条件，但不是充分条件。</div>
       <div id="s-contrib"></div>
@@ -496,6 +500,7 @@ footer{border-top:1px solid var(--line);background:var(--card)}
 1. 地段。沿道路到主要目的地（海滩或学校/运动设施）的距离：300米以内 — 8；600米以内 — 7；1公里以内 — 6；3公里以内 — 5；5公里以内 — 4；更远 — 3。
 以下每项加0.5分（最多加2分）：小区内有泳池；周边已全部建成；步行可达咖啡馆和商店；15分钟车程内有医院/诊所；共享办公/儿童俱乐部；停车位；健身房；桑拿。
 减分项：附近正在建类似项目 −1；噪音（机场、施工、夜生活）−0.5；进出道路堆满垃圾 −1.5。
+附近同类项目没有的独特配套加1分（例如人工海浪/冲浪池）；计入同一个+2上限。
 低洼地扣分：4 × e^(−海拔/4) × k，k按到海滩的距离：300米以内 — 1；600米以内 — 0.8；1公里以内 — 0.6；2公里以内 — 0.4；3公里以内 — 0.25；更远 — 0.15。四舍五入到0.5。海边海拔低于5米属于海啸风险区，请直接指出。结果在1到10之间。
 
 2. 每平方米价格。将房产的每平方米价格与同一海滩距离区间内可比房源的加权平均价（总价之和 ÷ 面积之和）比较。比市场便宜20%以上 — 9；便宜10–20% — 8；便宜5–10% — 7；±5% — 6；贵5–10% — 5；贵10–20% — 4；贵20–35% — 3；更贵 — 2。
@@ -543,15 +548,15 @@ footer{border-top:1px solid var(--line);background:var(--card)}
 第4步：总结
 结论：8.5分以上 — 优质房产；7–8.4 — 优于大多数竞争者；5–6.9 — 市场水平；3–4.9 — 低于市场；低于3 — 极弱。
 规则1：任何一项得1–2分即为致命缺陷，总分高也无法弥补。
-规则2：一票否决 — 无论得分多少，该房产都不予考虑。有条件一票否决在提供问题已解决的文件之前一直有效。
+规则2：一票否决 — 该房产“未通过准入”：不给出总分，并说明原因。有条件一票否决在提供问题已解决的文件之前一直有效。
 
 回答格式
 1. 如有一票否决项、有条件一票否决项和致命缺陷，放在第一行。
 2. 市场：每组可比房源（一手、二手、现房）— 找到N条、加权平均价（泰铢/平方米）、来源（房源 / 我的数据 / 本站参考价）；本房产相对现房的折让及所需折让。对于包含出租的策略 — 酒店：找到N家、旺季和淡季每晚价格中位数，并列出开发商预测。
-3. 表格：标准 — 得分 — 权重 — 对总分的贡献 — 打分依据（附链接的事实、“中介所述”或假设）。
-4. 总分（满分10分）和结论。
+3. 表格：标准 — 得分 — 权重 — 对总分的贡献 — 得分可信度（A — 文件和独立核查；B — 部分证实；C — 主要依据开发商的说法；D — 营销承诺）— 打分依据（附链接的事实、“中介所述”或假设）。
+4. 总分（满分10分）和结论——仅在房产通过准入（无一票否决项）时给出。
 5. 公开来源核查结果：发现了什么（附链接）、来源之间的差异、尚未核查的内容。
-6. 评估可信度：高 / 有限 / 低，并说明原因。
+6. 整体评估可信度A–D（按权重加权平均各项等级），并说明原因。缺少数据不等于中等分数：请谨慎打分并标为D。
 7. 购买前需要核实的事项：3–7条，从风险最高的开始。
 在建房产的任何收益都应称为预测，而不是事实。没有数据时写“无数据”，不要编造。
 该模型有助于比较房产，但不能替代法律审查、实地查看和收益测算。</textarea></details></div>
@@ -568,9 +573,9 @@ footer{border-top:1px solid var(--line);background:var(--card)}
   var W={base:[20,20,10,20,10,10,10],rent:[25,20,10,15,20,5,5],resale:[20,25,10,15,5,20,5],keep:[20,10,20,30,5,10,5],live:[25,10,20,15,5,5,20],mix:[25,15,15,15,15,5,10]};
   var RB=["#dfe9d4","#f1e2cb","#dbe4f0","#f0d9df","#d6ece8","#e6dff0","#f3e7c6"];
   var rows=document.getElementById("s-rows"),h="";
-  C.forEach(function(c,ci){var col=RB[ci];h+='<div style="display:grid;grid-template-columns:minmax(0,1fr) 60px 60px 60px;gap:8px;align-items:center;margin-bottom:8px"><label for="s-r-'+c[0]+'" style="font-weight:600;font-size:1.05rem;background:'+col+';border:1px solid '+col+';border-radius:7px;padding:8px 10px;min-height:44px;display:flex;align-items:center;line-height:1.25;box-sizing:border-box">'+c[1]+'</label><input id="s-r-'+c[0]+'" type="number" min="1" max="10" step="0.5" value="6" aria-label="得分： '+c[1]+'"><input id="s-w-'+c[0]+'" type="number" min="0" max="100" step="5" aria-label="权重： '+c[1]+'"><input id="s-c-'+c[0]+'" type="text" readonly tabindex="-1" aria-label="加权分： '+c[1]+'" style="background:#eef1f6;font-weight:600;text-align:center;padding-left:4px;padding-right:4px"></div>';});
-  rows.innerHTML=h;
-  var strat=document.getElementById("s-strat");
+  C.forEach(function(c,ci){var col=RB[ci];h+='<div class="s-row" style="display:grid;grid-template-columns:minmax(0,1fr) 56px 56px 56px 54px;gap:6px;align-items:center;margin-bottom:8px"><label for="s-r-'+c[0]+'" style="font-weight:600;font-size:1.05rem;background:'+col+';border:1px solid '+col+';border-radius:7px;padding:8px 10px;min-height:44px;display:flex;align-items:center;line-height:1.25;box-sizing:border-box">'+c[1]+'</label><input id="s-r-'+c[0]+'" type="number" min="1" max="10" step="0.5" value="6" aria-label="得分： '+c[1]+'"><input id="s-w-'+c[0]+'" type="number" min="0" max="100" step="5" aria-label="权重： '+c[1]+'"><input id="s-c-'+c[0]+'" type="text" readonly tabindex="-1" aria-label="加权分： '+c[1]+'" style="background:#eef1f6;font-weight:600;text-align:center;padding-left:4px;padding-right:4px"><select id="s-q-'+c[0]+'" aria-label="可信度：'+c[1]+'" title="C — 主要依据开发商的说法" style="padding:8px 2px;text-align:center"><option value="A" title="A — 文件和独立核查">A</option><option value="B" title="B — 部分证实，有独立来源">B</option><option value="C" selected title="C — 主要依据开发商的说法">C</option><option value="D" title="D — 营销承诺">D</option></select></div>';});
+  rows.innerHTML=h;rows.addEventListener("change",function(e){if(e.target.tagName==="SELECT")calc();});
+  var strat=document.getElementById("s-strat");var QL={"A": "A — 文件和独立核查", "B": "B — 部分证实，有独立来源", "C": "C — 主要依据开发商的说法", "D": "D — 营销承诺"},QR={"A": "评分有文件证实", "B": "评分部分得到证实", "C": "评分主要依据开发商的说法", "D": "评分基于营销承诺"};
   function v(id,lo,hi){var x=parseFloat(document.getElementById(id).value);if(!isFinite(x))x=lo;return Math.max(lo,Math.min(hi,x));}
   function f1(x){return x.toFixed(1);}
   function setW(){document.getElementById("s-basenote").hidden=strat.value!=="base";W[strat.value].forEach(function(w,i){document.getElementById("s-w-"+C[i][0]).value=w;});}
@@ -581,7 +586,7 @@ footer{border-top:1px solid var(--line);background:var(--card)}
     var stop=document.getElementById("s-stop").checked,rsb=strat.value==="resale"&&(document.getElementById("l-resale")||{}).value==="-2";var rsc=strat.value==="resale"&&document.getElementById("s-r-price").dataset.secstop==="1";
     if(ws>0&&ws!==100)S=S*100/ws;
     var tot=document.getElementById("s-total"),gr=(Math.round(S*10)/10>=7.9&&!stop&&!rsb&&!rsc&&!crit.length);tot.innerHTML='<span style="color:'+(gr?"#2e9e4f":"inherit")+'">'+f1(S)+'</span> / 10';
-    document.getElementById("s-contrib").innerHTML=ch;
+    var QV={A:4,B:3,C:2,D:1},qs=0,qw=0;C.forEach(function(c){var e=document.getElementById("s-q-"+c[0]);if(!e)return;e.title=QL[e.value];var w=v("s-w-"+c[0],0,100);qs+=w*QV[e.value];qw+=w;});var qa=qw?qs/qw:2,ql=qa>=3.5?"A":qa>=2.5?"B":qa>=1.5?"C":"D",qc={A:"#2e9e4f",B:"#6b8e23",C:"#b9770e",D:"#c0392b"}[ql];document.getElementById("s-rel").innerHTML="<b style='color:"+qc+"'>"+"可信度"+" "+ql+"</b> — "+QR[ql];if(stop||rsb||rsc){tot.innerHTML='<span style="color:#c0392b">'+"未通过准入"+'</span>';}document.getElementById("s-contrib").innerHTML=ch;
     var ws_el=document.getElementById("s-wsum");ws_el.textContent=ws+"%";ws_el.style.color=ws===100?"":"#c0392b";
     var vd;
     if(stop) vd="<b style='color:#c0392b'>一票否决：无论得分多少，该房产都不予考虑</b>";
