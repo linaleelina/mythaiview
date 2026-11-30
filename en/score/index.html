@@ -201,6 +201,7 @@ footer{border-top:1px solid var(--line);background:var(--card)}
 <link rel="alternate" hreflang="en" href="https://mythaiview.ru/en/score/">
 <link rel="alternate" hreflang="zh-Hans" href="https://mythaiview.ru/zh/score/">
 <link rel="alternate" hreflang="x-default" href="https://mythaiview.ru/score/">
+<style>#sc .s-row input{padding:8px 4px;text-align:center}@media(max-width:560px){#sc .s-head,#sc .s-row{grid-template-columns:minmax(0,1fr) 44px 44px 44px 44px!important;gap:4px!important}#sc .s-row input{padding:8px 3px}#sc .s-row label{font-size:.92rem!important}}</style>
 </head>
 <body>
 <header class="top">
@@ -293,111 +294,9 @@ footer{border-top:1px solid var(--line);background:var(--card)}
   <p><b>How to score.</b> Each criterion is scored from 1 to 10: 1–2 — critically poor; 3–4 — below market level; 5–6 — in line with the market; 7–8 — better than most competitors; 9–10 — an exceptional advantage. The overall score is the sum of the points multiplied by the weights: <b>S = Σ (weight × score) / 100</b>. For example, 8 points for location with a weight of 20% add 1.6 points to the total.</p>
   <p class="rule-box"><b>RULE 1:</b> a high overall score does not make up for a critical flaw. A property may score 8.5 out of 10 but have unresolved legal problems — such a property cannot be recommended for purchase.</p>
   <p class="rule-box"><b>RULE 2:</b> the weights depend on the investment strategy. For renting out, location, price and management matter most; for resale — price, liquidity and location; for long-term capital preservation — legal clarity, location and the developer; for living in it yourself — location, ergonomics and construction quality.</p>
+  <p class="rule-box"><b>RULE 3 — LEGAL ADMISSION:</b> the assessment has two stages. First, admission: if significant legal risks are found — doubtful land rights, missing permits, ownership that cannot be legally registered — the property is marked «Not admitted» and no total score is calculated, even if it would score 9 on the other criteria. Only admitted properties are scored on the seven criteria; the legal clarity weight then reflects the quality of an already clean title: freehold or leasehold, quota, EIA, contract terms.</p>
+  <p class="rule-box"><b>RULE 4 — RELIABILITY:</b> the same 8 points mean different things if one property was checked against documents and another was scored from a presentation. So for each score, mark what it is based on: <b>A</b> — documents and independent checks; <b>B</b> — partly confirmed, independent sources exist; <b>C</b> — mostly the developer's word; <b>D</b> — marketing promises. The model shows the overall reliability next to the total. Missing information is not an average score: if there is no data, score cautiously and mark D.</p>
   <p>Choose a strategy and score your property — the model will calculate the total. The strategy weights are a guide; you can change them.</p>
-  <div id="ai-prompt" style="margin:18px 0 6px;padding:16px 18px;border:2px solid #b8e994;border-radius:12px;background:#f6fbf2"><p style="margin:0 0 6px;font-weight:700">Don’t want to calculate yourself? Copy the AI prompt</p><p style="margin:0 0 12px;font-size:.92rem;color:var(--muted)">Paste it into any AI chat (ChatGPT, Claude, DeepSeek) together with the brochure, a link or screenshots of the property — the AI will check the project in open sources itself (EIA register, courts, news — web search must be enabled in the chat), score it with this model and ask for anything missing. Check the result: AI can make mistakes.</p><button type="button" id="ai-copy" style="font:inherit;font-weight:600;padding:8px 16px;border-radius:8px;border:0;background:#2e9e4f;color:#fff;cursor:pointer">Copy prompt</button><details style="margin-top:12px"><summary style="cursor:pointer;font-size:.92rem">Show the prompt text</summary><textarea id="ai-text" readonly style="width:100%;box-sizing:border-box;height:320px;margin-top:8px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid #ccd;border-radius:8px;background:#fff;resize:vertical">You are a Phuket real estate analyst. Evaluate the property using the My Thai View model (mythaiview.ru/en/score/). All the model's rules are below. Follow them strictly and do not invent data.
-If you do not have web search, say so at the start of your answer and do not score legal clarity or the developer above 5.
-
-STEP 1. COLLECT THE DATA
-Take everything you can from the materials I attach (brochure, link, screenshots, contract). Then do STEP 1A, and only after it ask me, in one list, for whatever is still missing:
-— strategy: base / renting out / renting out + personal use / resale / capital preservation / living in it yourself;
-— price, ฿; area, m²; type (studio, 1, 2, 3 bedrooms);
-— distance to the beach BY ROAD, m (or to an international school / sports facility); height above sea level, m;
-— land title deed, form of ownership (freehold within the foreign quota / leasehold), whether the foreign quota is still available;
-— operator, the contract with it, common area fee (฿/m² per month);
-— whether assignment (resale) before completion is allowed.
-If I answer "don't know", apply the rule for unknown data from step 3 and say so in your answer.
-
-STEP 1A. CHECK IT YOURSELF BEFORE ASKING
-Check the project in open sources. Search in English and Thai, by the project name and by the developer company's name (including its Thai spelling).
-1. EIA — the ONEP Smart EIA Plus register (eia.onep.go.th): find the developer as the project owner and list all its reports: number, name, type (อาคารชุด — condominium, or โรงแรม — hotel), approval letter number and date, address. Match them to the project: type, address, number of units. If there is no report for this project or the type does not match (a condominium is being sold but the EIA is for a hotel), it is a legal risk.
-2. Company — the registration date and number of the Thai company (DBD; the number is also shown in ONEP). If marketing gives an earlier year, note that it refers to the group, not the Thai company.
-3. Disputes and violations — search the news (The Phuket News, The Thaiger, Khao Phuket, Bangkok Post) for "project name + EIA / court / lawsuit / residents / landslide / permit / ONEP / complaint", and in Thai "ชื่อโครงการ + ร้องเรียน / ศาลปกครอง / ดินสไลด์ / ใบอนุญาตก่อสร้าง". List: who complains, about what, in which court or agency, what has been decided, what is still open, the date of the latest publication.
-4. Documents according to sellers — Chanote number, plot area, building permit number and date: collect them from listings and brochures and mark them "according to the agent" until there is a document. If there is a Chanote number, offer to check the plot in LandsMaps (landsmaps.dol.go.th): location, area, terrain.
-5. Discrepancies — compare data from at least three listing sites (number of units, floors, completion date, common area fee, distance to the beach). List every discrepancy separately.
-6. Comparables — find real listings for criterion 2 in the same distance-to-beach band: primary market, secondary market, and completed buildings handed over no more than 5 years ago. Only listings with links.
-Checking rules:
-— An official source (ONEP, DBD, court, Land Department) outranks an agency; an agency outranks developer marketing.
-— An open court case, an inspection by ONEP or another agency, doubt about a valid building permit, or an EIA of the wrong type is a CONDITIONAL STOP FACTOR: legal clarity no higher than 2 until I bring a document showing the issue is closed.
-— What cannot be checked online (grounds for issuing the Chanote, encumbrances, whether the permit is valid) — say exactly that: "check with a lawyer at the Land Department / local administration", not "no problems found".
-— Finding nothing negative is not proof that the project is clean; say so.
-
-STEP 2. SCALE AND WEIGHTS
-Each criterion gets a score from 1 to 10: 1–2 critically poor; 3–4 below market; 5–6 market level; 7–8 better than most; 9–10 exceptional advantage. Total S = Σ(weight × score) / 100.
-
-Weights, % (location / price per m² / developer / legal clarity / management / liquidity / ergonomics):
-— Base: 20 / 20 / 10 / 20 / 10 / 10 / 10
-— Renting out: 25 / 20 / 10 / 15 / 20 / 5 / 5
-— Renting out + personal use: 25 / 15 / 15 / 15 / 15 / 5 / 10
-— Resale: 20 / 25 / 10 / 15 / 5 / 20 / 5
-— Capital preservation: 20 / 10 / 20 / 30 / 5 / 10 / 5
-— Living in it yourself: 25 / 10 / 20 / 15 / 5 / 5 / 20
-
-STEP 3. HOW TO SCORE
-
-1. LOCATION. Road distance to the main destination (beach or school/sports): up to 300 m — 8; up to 600 m — 7; up to 1 km — 6; up to 3 km — 5; up to 5 km — 4; further — 3.
-Plus 0.5 for each (max +2): pool in the complex; everything nearby already built; cafés and a shop within walking distance; hospital/clinic within 15 minutes; coworking/kids' club; parking; gym; sauna.
-Minuses: similar projects being built nearby −1; noise (airport, construction, nightlife) −0.5; access roads littered with rubbish −1.5.
-Plus 1 for a unique amenity that nearby comparables do not have (for example an artificial wave / surf pool); counts toward the same +2 cap.
-Low-ground penalty: 4 × e^(−height/4) × k, where k by distance to the beach: up to 300 m — 1; up to 600 m — 0.8; up to 1 km — 0.6; up to 2 km — 0.4; up to 3 km — 0.25; further — 0.15. Round to 0.5. Below 5 m near the sea is a tsunami-risk zone — say so plainly. Result between 1 and 10.
-
-2. PRICE PER M². Compare the property's price per m² with the weighted average of comparables (sum of prices ÷ sum of areas) in the same distance-to-beach band. Cheaper than market by 20%+ — 9; by 10–20% — 8; by 5–10% — 7; ±5% — 6; more expensive by 5–10% — 5; by 10–20% — 4; by 20–35% — 3; more — 2.
-Score against the primary market and compare with the secondary market: 10–25% above secondary — −1, more than 25% — −2; for "Resale", more than 25% is a STOP FACTOR.
-Adjustments: leasehold priced like freehold −1; good furniture included +0.5; something worth paying extra for (high floor, view, windows not facing west) +0.5; instalments tied to construction stages +0.5; buyer pays registration fees and taxes −0.5.
-For each group of comparables (primary, secondary, completed) state: N listings found, weighted average price ฿/m², source. If fewer than 3 listings are found in a group and I have no comparables of my own, use the site's reference (west coast, November 2026, ฿/m²):
-primary — up to 300 m: 208,790; up to 600 m: 192,185; up to 1 km: 152,533; up to 3 km: 144,926;
-secondary — up to 600 m: 142,687; up to 1 km: 71,082; up to 3 km: 84,463.
-Warn that this is a reference based on a small sample and that its secondary market consists mostly of older buildings.
-COMPARISON WITH COMPLETED UNITS (for properties under construction). A property under construction must be cheaper than the weighted average price of completed comparables by at least 5% for each year until completion, and by no less than 10%.
-— Discount below that norm — −0.5.
-— Price per m² equal to or above completed units — STOP FACTOR: a completed unit can be bought now, without construction risk or prepayment.
-— Name the completed comparable closest in price as an alternative: project, price, area, ฿/m², year completed, link.
-— For strategies with renting out, show how much income the buyer loses during construction: years until completion × annual income of the completed comparable. This is a forecast; if there is no income data, say so.
-— Fewer than 3 completed comparables found — the check is not done: write "no data", do not apply the stop factor under this rule, and lower the reliability.
-
-3. DEVELOPER AND CONSTRUCTION QUALITY. Score 1–10 by: how many projects completed and how many on time; court disputes with buyers and residents; years on the market of the Thai company; financial statements in the DBD register; quality of completed projects and owner reviews; seismic resistance (design for zone 2). No data — no higher than 5.
-
-4. LEGAL CLARITY. Land title (Chanote or other) and the grounds on which it was issued (forest land, slope, coastline — risk of revocation); freehold within the quota or leasehold; building permit and EIA (the report type matches the project); condominium registration; mortgages and encumbrances; court cases and agency inspections (from STEP 1A); contract: deadlines, penalties, guarantees, promises in writing.
-Any unresolved legal problem is a STOP FACTOR regardless of scores.
-
-5. MANAGEMENT AND RUNNING COSTS. Five blocks; if data is missing, the block is scored at its minimum.
-— Operator, 15%: experience in Phuket/Bangkok over 10 years — 10; 7–10 years — 8; 4–6 — 6; 2–3 — 4; under 2 years or no operating properties — 2.
-— Returns, 25%: confirmed by statements for 3+ years — 10; for 1–2 years — 6; properties not comparable — 4; only forecasts or promises — 2.
-— Contract, 25%: base 2, +2 for each: owner gets 60%+ of revenue after booking-platform commissions; contract can be terminated without penalty; management company can be changed; furniture, equipment and guest base stay with the owner.
-— Costs, 25%: common area fee up to 50 ฿/m² — 10; up to 70 — 8; up to 90 — 6; up to 120 — 4; higher — 2; separate brand fee −1; furniture reserve over 3% of revenue −1; glass façade or unshaded west-facing windows −2.
-— Transparency, 10%: base 1, +3 for each: repair fund balance is known; the condominium juristic person publishes its budget; good owner reviews.
-For "Renting out + personal use": contract restricts owner stays in high season −1; if the guaranteed return is not paid on owner days or the building has no hotel licence for short-term rentals — give a warning.
-HOTEL CHECK (for strategies with renting out). Every property for rent competes with hotels: they offer breakfast, cleaning, a reception and booking-platform loyalty programmes. For comparison, find 5–10 hotels of the same level in the same distance-to-beach band (Booking, Agoda): nightly price in high season (December–March) and low season (May–October), links; calculate the median for each season.
-— The developer's or operator's forecast nightly rate is above the median of hotels of the same level — the forecast does not stand up to competition: "Returns" = 2, give a warning.
-— The forecast occupancy is above the average occupancy of Phuket hotels over the last year (official TAT, Bank of Thailand or Ministry of Tourism data) — also a warning.
-— Recalculate income at the median hotel price minus 10–15% and at average hotel occupancy; show it next to the developer's forecast. This is a forecast, not a fact.
-— Name the property's advantages over a hotel (kitchen, larger than a room, view, children's facilities), but do not turn them into price without data.
-
-6. LIQUIDITY. Five blocks; exclude a block with no data and lower the reliability.
-— Segment, 30%: up to 3 million ฿ — 8; up to 6 million — 7; up to 12 million — 6; up to 25 million — 5; up to 50 million — 4; more — 3; wide circle of buyers +1, narrow −1.
-— Demand and competition, 25%: comparables for sale ÷ sales per month: up to 3 months — 10; up to 6 — 8; up to 9 — 6; up to 12 — 4; more — 2. For strategies with renting out, competitors are both rental properties and hotel rooms in the same band; new hotels nearby −1.
-— Speed of sale, 10%: time to sell comparables on the same scale; discount from the initial price 5–15% −1, more than 15% −2.
-— Resale rights, 20%: base 8; assignment without fee +1, with a reasonable fee +0.5, prohibited −2 (for "Resale" — STOP FACTOR); quota available +1, exhausted −1.5; unclear transfer-of-ownership terms −1.
-— Exit appeal, 15%: base 6; well-known brand with valid usage rights +1; operator with proven results +1; clear rental income model +1; operator linked to the developer, exit terms opaque −1; value depends heavily on the brand −1; no clear end buyer −2.
-
-7. ERGONOMICS. Standard area: studio 24–30 m²; 1 bedroom 33–37; 2 bedrooms 55–70; 3 bedrooms 71–85. Within standard — 8; up to 10% larger — 7; up to 20% — 6; up to 35% — 5; more — 4 (extra metres are non-functional corners and passages you pay for in baht).
-Glass façade −1; west-facing windows without sun protection −0.5; terrace/balcony +0.5; a view that will not be blocked +0.5; vacant plot next door −0.5.
-
-STEP 4. TOTAL
-Verdict: 8.5+ — strong property; 7–8.4 — better than most competitors; 5–6.9 — market level; 3–4.9 — below market; under 3 — critically weak.
-Rule 1: any criterion scored 1–2 is a critical flaw; a high total does not compensate for it.
-Rule 2: a stop factor means the property is not considered, regardless of scores. A conditional stop factor applies until a document is provided showing the issue is closed.
-
-ANSWER FORMAT
-1. Stop factors, conditional stop factors and critical flaws on the first line, if any.
-2. Market: for each group of comparables (primary, secondary, completed) — N found, weighted average price ฿/m², source (listings / my data / site reference); the property's discount to completed units and the required discount. For strategies with renting out — hotels: N found, median nightly price in high and low season, the developer's forecast alongside.
-3. Table: criterion — score — weight — contribution to total — what the score is based on (fact with a link, "according to the agent", or assumption).
-4. Total out of 10 and verdict.
-5. Checked in open sources: what was found (with links), discrepancies between sources, what remains unchecked.
-6. Reliability of the assessment: high / limited / low, and why.
-7. What to check before buying: 3–7 points, starting with the riskiest.
-Call any return on a property under construction a forecast, not a fact. If data is missing, write "no data" — do not invent it.
-The model helps compare properties but does not replace a legal check, an inspection and a return calculation.</textarea></details></div>
-<script>(function(){var b=document.getElementById("ai-copy"),t=document.getElementById("ai-text"),L=b.textContent;b.addEventListener("click",function(){function done(){b.textContent="✓ Copied";setTimeout(function(){b.textContent=L;},2000);}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t.value).then(done,fb);}else fb();function fb(){var d=t.closest("details");if(d)d.open=true;t.focus();t.select();try{document.execCommand("copy");done();}catch(e){}}});})();</script>
   </div>
   <div class="prose">
   <h2 id="score-data">Location: the score is calculated semi-automatically</h2>
@@ -546,18 +445,123 @@ The model helps compare properties but does not replace a legal check, an inspec
         <option value="live">Living in it yourself</option>
       </select></div>
       <div id="s-basenote" style="font-size:.88rem;color:var(--muted);margin:-4px 0 8px">(goal not yet defined)</div>
-      <div class="s-head" style="display:grid;grid-template-columns:minmax(0,1fr) 60px 60px 60px;gap:8px;font-size:.82rem;color:var(--muted);margin-bottom:4px"><span>Criterion</span><span>Score</span><span>Weight, %</span><span>Total</span></div>
+      <div class="s-head" style="display:grid;grid-template-columns:minmax(0,1fr) 56px 56px 56px 54px;gap:6px;font-size:.82rem;color:var(--muted);margin-bottom:4px"><span>Criterion</span><span>Score</span><span>Weight, %</span><span>Total</span><span title="A / B / C / D">Rel.</span></div>
       <div id="s-rows"></div>
       <div class="f chk" style="margin-top:6px"><input type="checkbox" id="s-stop"><label for="s-stop" style="font-weight:400">There are unresolved legal problems (stop factor)</label></div>
     </div>
     <div class="res" aria-live="polite">
       <div class="big num" id="s-total" style="line-height:1.2;margin-top:-14px">0</div>
       <div style="color:var(--muted);font-size:.9rem">(overall property score)</div>
+      <div id="s-rel" style="font-size:.9rem;margin:.15rem 0 .1rem"></div>
       <div style="margin:.2rem 0 .2rem" id="s-verdict">—</div>
       <div style="font-size:.88rem;color:var(--muted);margin-bottom:.8rem">A high score is a necessary but not sufficient condition for buying.</div>
       <div id="s-contrib"></div>
       <div class="row"><span>Sum of weights</span><span id="s-wsum">100%</span></div>
       <div id="s-warn" style="margin-top:.8rem;font-size:.9rem"></div>
+      <div id="ai-prompt" style="margin:16px 0 0;padding:12px 14px;border:2px solid #b8e994;border-radius:12px;background:#f6fbf2"><p style="margin:0 0 6px;font-weight:700">Don’t want to calculate yourself? Copy the AI prompt</p><p style="margin:0 0 12px;font-size:.92rem;color:var(--muted)">First choose a strategy — it and its weights will already be in the prompt. Paste it into any AI chat (ChatGPT, Claude, DeepSeek) together with the brochure, a link or screenshots of the property — the AI will check the project in open sources itself (EIA register, courts, news — web search must be enabled in the chat), score it with this model and ask for anything missing. Check the result: AI can make mistakes.</p><button type="button" id="ai-copy" style="font:inherit;font-weight:600;padding:8px 16px;border-radius:8px;border:0;background:#2e9e4f;color:#fff;cursor:pointer">Copy prompt</button><details style="margin-top:12px"><summary style="cursor:pointer;font-size:.92rem">Show the prompt text</summary><textarea id="ai-text" readonly style="width:100%;box-sizing:border-box;height:320px;margin-top:8px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid #ccd;border-radius:8px;background:#fff;resize:vertical">You are a Phuket real estate analyst. Evaluate the property using the My Thai View model (mythaiview.ru/en/score/). All the model's rules are below. Follow them strictly and do not invent data.
+If you do not have web search, say so at the start of your answer and do not score legal clarity or the developer above 5.
+
+STEP 1. COLLECT THE DATA
+Take everything you can from the materials I attach (brochure, link, screenshots, contract). Then do STEP 1A, and only after it ask me, in one list, for whatever is still missing:
+— strategy: base / renting out / renting out + personal use / resale / capital preservation / living in it yourself;
+— price, ฿; area, m²; type (studio, 1, 2, 3 bedrooms);
+— distance to the beach BY ROAD, m (or to an international school / sports facility); height above sea level, m;
+— land title deed, form of ownership (freehold within the foreign quota / leasehold), whether the foreign quota is still available;
+— operator, the contract with it, common area fee (฿/m² per month);
+— whether assignment (resale) before completion is allowed.
+If I answer "don't know", apply the rule for unknown data from step 3 and say so in your answer.
+
+STEP 1A. CHECK IT YOURSELF BEFORE ASKING
+Check the project in open sources. Search in English and Thai, by the project name and by the developer company's name (including its Thai spelling).
+1. EIA — the ONEP Smart EIA Plus register (eia.onep.go.th): find the developer as the project owner and list all its reports: number, name, type (อาคารชุด — condominium, or โรงแรม — hotel), approval letter number and date, address. Match them to the project: type, address, number of units. If there is no report for this project or the type does not match (a condominium is being sold but the EIA is for a hotel), it is a legal risk.
+2. Company — the registration date and number of the Thai company (DBD; the number is also shown in ONEP). If marketing gives an earlier year, note that it refers to the group, not the Thai company.
+3. Disputes and violations — search the news (The Phuket News, The Thaiger, Khao Phuket, Bangkok Post) for "project name + EIA / court / lawsuit / residents / landslide / permit / ONEP / complaint", and in Thai "ชื่อโครงการ + ร้องเรียน / ศาลปกครอง / ดินสไลด์ / ใบอนุญาตก่อสร้าง". List: who complains, about what, in which court or agency, what has been decided, what is still open, the date of the latest publication.
+4. Documents according to sellers — Chanote number, plot area, building permit number and date: collect them from listings and brochures and mark them "according to the agent" until there is a document. If there is a Chanote number, offer to check the plot in LandsMaps (landsmaps.dol.go.th): location, area, terrain.
+5. Discrepancies — compare data from at least three listing sites (number of units, floors, completion date, common area fee, distance to the beach). List every discrepancy separately.
+6. Comparables — find real listings for criterion 2 in the same distance-to-beach band: primary market, secondary market, and completed buildings handed over no more than 5 years ago. Only listings with links.
+Checking rules:
+— An official source (ONEP, DBD, court, Land Department) outranks an agency; an agency outranks developer marketing.
+— An open court case, an inspection by ONEP or another agency, doubt about a valid building permit, or an EIA of the wrong type is a CONDITIONAL STOP FACTOR: legal clarity no higher than 2 until I bring a document showing the issue is closed.
+— What cannot be checked online (grounds for issuing the Chanote, encumbrances, whether the permit is valid) — say exactly that: "check with a lawyer at the Land Department / local administration", not "no problems found".
+— Finding nothing negative is not proof that the project is clean; say so.
+
+STEP 2. SCALE AND WEIGHTS
+Each criterion gets a score from 1 to 10: 1–2 critically poor; 3–4 below market; 5–6 market level; 7–8 better than most; 9–10 exceptional advantage. Total S = Σ(weight × score) / 100.
+
+Weights, % (location / price per m² / developer / legal clarity / management / liquidity / ergonomics):
+— Base: 20 / 20 / 10 / 20 / 10 / 10 / 10
+— Renting out: 25 / 20 / 10 / 15 / 20 / 5 / 5
+— Renting out + personal use: 25 / 15 / 15 / 15 / 15 / 5 / 10
+— Resale: 20 / 25 / 10 / 15 / 5 / 20 / 5
+— Capital preservation: 20 / 10 / 20 / 30 / 5 / 10 / 5
+— Living in it yourself: 25 / 10 / 20 / 15 / 5 / 5 / 20
+
+STEP 3. HOW TO SCORE
+
+1. LOCATION. Road distance to the main destination (beach or school/sports): up to 300 m — 8; up to 600 m — 7; up to 1 km — 6; up to 3 km — 5; up to 5 km — 4; further — 3.
+Plus 0.5 for each (max +2): pool in the complex; everything nearby already built; cafés and a shop within walking distance; hospital/clinic within 15 minutes; coworking/kids' club; parking; gym; sauna.
+Minuses: similar projects being built nearby −1; noise (airport, construction, nightlife) −0.5; access roads littered with rubbish −1.5.
+Plus 1 for a unique amenity that nearby comparables do not have (for example an artificial wave / surf pool); counts toward the same +2 cap.
+Low-ground penalty: 4 × e^(−height/4) × k, where k by distance to the beach: up to 300 m — 1; up to 600 m — 0.8; up to 1 km — 0.6; up to 2 km — 0.4; up to 3 km — 0.25; further — 0.15. Round to 0.5. Below 5 m near the sea is a tsunami-risk zone — say so plainly. Result between 1 and 10.
+
+2. PRICE PER M². Compare the property's price per m² with the weighted average of comparables (sum of prices ÷ sum of areas) in the same distance-to-beach band. Cheaper than market by 20%+ — 9; by 10–20% — 8; by 5–10% — 7; ±5% — 6; more expensive by 5–10% — 5; by 10–20% — 4; by 20–35% — 3; more — 2.
+Score against the primary market and compare with the secondary market: 10–25% above secondary — −1, more than 25% — −2; for "Resale", more than 25% is a STOP FACTOR.
+Adjustments: leasehold priced like freehold −1; good furniture included +0.5; something worth paying extra for (high floor, view, windows not facing west) +0.5; instalments tied to construction stages +0.5; buyer pays registration fees and taxes −0.5.
+For each group of comparables (primary, secondary, completed) state: N listings found, weighted average price ฿/m², source. If fewer than 3 listings are found in a group and I have no comparables of my own, use the site's reference (west coast, November 2026, ฿/m²):
+primary — up to 300 m: 208,790; up to 600 m: 192,185; up to 1 km: 152,533; up to 3 km: 144,926;
+secondary — up to 600 m: 142,687; up to 1 km: 71,082; up to 3 km: 84,463.
+Warn that this is a reference based on a small sample and that its secondary market consists mostly of older buildings.
+COMPARISON WITH COMPLETED UNITS (for properties under construction). A property under construction must be cheaper than the weighted average price of completed comparables by at least 5% for each year until completion, and by no less than 10%.
+— Discount below that norm — −0.5.
+— Price per m² equal to or above completed units — STOP FACTOR: a completed unit can be bought now, without construction risk or prepayment.
+— Name the completed comparable closest in price as an alternative: project, price, area, ฿/m², year completed, link.
+— For strategies with renting out, show how much income the buyer loses during construction: years until completion × annual income of the completed comparable. This is a forecast; if there is no income data, say so.
+— Fewer than 3 completed comparables found — the check is not done: write "no data", do not apply the stop factor under this rule, and lower the reliability.
+
+3. DEVELOPER AND CONSTRUCTION QUALITY. Score 1–10 by: how many projects completed and how many on time; court disputes with buyers and residents; years on the market of the Thai company; financial statements in the DBD register; quality of completed projects and owner reviews; seismic resistance (design for zone 2). No data — no higher than 5.
+
+4. LEGAL CLARITY. Land title (Chanote or other) and the grounds on which it was issued (forest land, slope, coastline — risk of revocation); freehold within the quota or leasehold; building permit and EIA (the report type matches the project); condominium registration; mortgages and encumbrances; court cases and agency inspections (from STEP 1A); contract: deadlines, penalties, guarantees, promises in writing.
+Any unresolved legal problem is a STOP FACTOR regardless of scores.
+
+5. MANAGEMENT AND RUNNING COSTS. Five blocks; if data is missing, the block is scored at its minimum.
+— Operator, 15%: experience in Phuket/Bangkok over 10 years — 10; 7–10 years — 8; 4–6 — 6; 2–3 — 4; under 2 years or no operating properties — 2.
+— Returns, 25%: confirmed by statements for 3+ years — 10; for 1–2 years — 6; properties not comparable — 4; only forecasts or promises — 2.
+— Contract, 25%: base 2, +2 for each: owner gets 60%+ of revenue after booking-platform commissions; contract can be terminated without penalty; management company can be changed; furniture, equipment and guest base stay with the owner.
+— Costs, 25%: common area fee up to 50 ฿/m² — 10; up to 70 — 8; up to 90 — 6; up to 120 — 4; higher — 2; separate brand fee −1; furniture reserve over 3% of revenue −1; glass façade or unshaded west-facing windows −2.
+— Transparency, 10%: base 1, +3 for each: repair fund balance is known; the condominium juristic person publishes its budget; good owner reviews.
+For "Renting out + personal use": contract restricts owner stays in high season −1; if the guaranteed return is not paid on owner days or the building has no hotel licence for short-term rentals — give a warning.
+HOTEL CHECK (for strategies with renting out). Every property for rent competes with hotels: they offer breakfast, cleaning, a reception and booking-platform loyalty programmes. For comparison, find 5–10 hotels of the same level in the same distance-to-beach band (Booking, Agoda): nightly price in high season (December–March) and low season (May–October), links; calculate the median for each season.
+— The developer's or operator's forecast nightly rate is above the median of hotels of the same level — the forecast does not stand up to competition: "Returns" = 2, give a warning.
+— The forecast occupancy is above the average occupancy of Phuket hotels over the last year (official TAT, Bank of Thailand or Ministry of Tourism data) — also a warning.
+— Recalculate income at the median hotel price minus 10–15% and at average hotel occupancy; show it next to the developer's forecast. This is a forecast, not a fact.
+— Name the property's advantages over a hotel (kitchen, larger than a room, view, children's facilities), but do not turn them into price without data.
+
+6. LIQUIDITY. Five blocks; exclude a block with no data and lower the reliability.
+— Segment, 30%: up to 3 million ฿ — 8; up to 6 million — 7; up to 12 million — 6; up to 25 million — 5; up to 50 million — 4; more — 3; wide circle of buyers +1, narrow −1.
+— Demand and competition, 25%: comparables for sale ÷ sales per month: up to 3 months — 10; up to 6 — 8; up to 9 — 6; up to 12 — 4; more — 2. For strategies with renting out, competitors are both rental properties and hotel rooms in the same band; new hotels nearby −1.
+— Speed of sale, 10%: time to sell comparables on the same scale; discount from the initial price 5–15% −1, more than 15% −2.
+— Resale rights, 20%: base 8; assignment without fee +1, with a reasonable fee +0.5, prohibited −2 (for "Resale" — STOP FACTOR); quota available +1, exhausted −1.5; unclear transfer-of-ownership terms −1.
+— Exit appeal, 15%: base 6; well-known brand with valid usage rights +1; operator with proven results +1; clear rental income model +1; operator linked to the developer, exit terms opaque −1; value depends heavily on the brand −1; no clear end buyer −2.
+
+7. ERGONOMICS. Standard area: studio 24–30 m²; 1 bedroom 33–37; 2 bedrooms 55–70; 3 bedrooms 71–85. Within standard — 8; up to 10% larger — 7; up to 20% — 6; up to 35% — 5; more — 4 (extra metres are non-functional corners and passages you pay for in baht).
+Glass façade −1; west-facing windows without sun protection −0.5; terrace/balcony +0.5; a view that will not be blocked +0.5; vacant plot next door −0.5.
+
+STEP 4. TOTAL
+Verdict: 8.5+ — strong property; 7–8.4 — better than most competitors; 5–6.9 — market level; 3–4.9 — below market; under 3 — critically weak.
+Rule 1: any criterion scored 1–2 is a critical flaw; a high total does not compensate for it.
+Rule 2: a stop factor means the property is «Not admitted»: do not give a total score, state the reason. A conditional stop factor applies until a document is provided showing the issue is closed.
+
+ANSWER FORMAT
+1. Stop factors, conditional stop factors and critical flaws on the first line, if any.
+2. Market: for each group of comparables (primary, secondary, completed) — N found, weighted average price ฿/m², source (listings / my data / site reference); the property's discount to completed units and the required discount. For strategies with renting out — hotels: N found, median nightly price in high and low season, the developer's forecast alongside.
+3. Table: criterion — score — weight — contribution to total — reliability of the score (A — documents and independent checks; B — partly confirmed; C — mostly the developer's word; D — marketing promises) — what the score is based on (fact with a link, "according to the agent", or assumption).
+4. Total out of 10 and verdict — only if the property is admitted (no stop factors).
+5. Checked in open sources: what was found (with links), discrepancies between sources, what remains unchecked.
+6. Overall reliability of the assessment A–D (weighted average of the levels) and why. Missing data is not an average score: score cautiously and mark D.
+7. What to check before buying: 3–7 points, starting with the riskiest.
+Call any return on a property under construction a forecast, not a fact. If data is missing, write "no data" — do not invent it.
+The model helps compare properties but does not replace a legal check, an inspection and a return calculation.</textarea></details></div>
+<script>(function(){var b=document.getElementById("ai-copy"),t=document.getElementById("ai-text"),L=b.textContent,T=t.value,st=document.getElementById("s-strat"),K=["loc","price","dev","legal","mgmt","liq","erg"],N=["location", "price per m²", "developer", "legal clarity", "management", "liquidity", "ergonomics"],H="SELECTED STRATEGY: “{s}”. Weights from the calculator, %: {w}. Use exactly these and do not ask me about the strategy.";function build(){var w=K.map(function(k,i){var e=document.getElementById("s-w-"+k);return N[i]+" "+(e?e.value:"?");}).join(", ");var h=H.replace("{s}",st.options[st.selectedIndex].text).replace("{w}",w);var x=T.replace(new RegExp("^— strategy:.*\\n","m"),"").replace(new RegExp("^STEP 1\\.","m"),function(m){return h+"\n\n"+m;});t.value=x;return x;}st.addEventListener("change",function(){setTimeout(build,0);});document.getElementById("sc").addEventListener("input",function(){setTimeout(build,0);});window.addEventListener("load",build);b.addEventListener("click",function(){var x=build();function done(){b.textContent="✓ Copied";setTimeout(function(){b.textContent=L;},2000);}function fb(){var d=t.closest("details");if(d)d.open=true;t.focus();t.select();try{document.execCommand("copy");done();}catch(e){}}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(x).then(done,fb);}else fb();});})();</script>
     </div>
   </div>
   <p class="prose" style="font-size:.88rem;color:var(--muted)">The model helps compare properties against the same rules, but it does not replace legal due diligence, an inspection of the property or a yield calculation. The scores are your own judgement, so compare properties scored by the same person against the same criteria.</p>
@@ -570,9 +574,9 @@ The model helps compare properties but does not replace a legal check, an inspec
   var W={base:[20,20,10,20,10,10,10],rent:[25,20,10,15,20,5,5],resale:[20,25,10,15,5,20,5],keep:[20,10,20,30,5,10,5],live:[25,10,20,15,5,5,20],mix:[25,15,15,15,15,5,10]};
   var RB=["#dfe9d4","#f1e2cb","#dbe4f0","#f0d9df","#d6ece8","#e6dff0","#f3e7c6"];
   var rows=document.getElementById("s-rows"),h="";
-  C.forEach(function(c,ci){var col=RB[ci];h+='<div style="display:grid;grid-template-columns:minmax(0,1fr) 60px 60px 60px;gap:8px;align-items:center;margin-bottom:8px"><label for="s-r-'+c[0]+'" style="font-weight:600;font-size:1.05rem;background:'+col+';border:1px solid '+col+';border-radius:7px;padding:8px 10px;min-height:44px;display:flex;align-items:center;line-height:1.25;box-sizing:border-box">'+c[1]+'</label><input id="s-r-'+c[0]+'" type="number" min="1" max="10" step="0.5" value="6" aria-label="Score: '+c[1]+'"><input id="s-w-'+c[0]+'" type="number" min="0" max="100" step="5" aria-label="Weight: '+c[1]+'"><input id="s-c-'+c[0]+'" type="text" readonly tabindex="-1" aria-label="Total: '+c[1]+'" style="background:#eef1f6;font-weight:600;text-align:center;padding-left:4px;padding-right:4px"></div>';});
-  rows.innerHTML=h;
-  var strat=document.getElementById("s-strat");
+  C.forEach(function(c,ci){var col=RB[ci];h+='<div class="s-row" style="display:grid;grid-template-columns:minmax(0,1fr) 56px 56px 56px 54px;gap:6px;align-items:center;margin-bottom:8px"><label for="s-r-'+c[0]+'" style="font-weight:600;font-size:1.05rem;background:'+col+';border:1px solid '+col+';border-radius:7px;padding:8px 10px;min-height:44px;display:flex;align-items:center;line-height:1.25;box-sizing:border-box">'+c[1]+'</label><input id="s-r-'+c[0]+'" type="number" min="1" max="10" step="0.5" value="6" aria-label="Score: '+c[1]+'"><input id="s-w-'+c[0]+'" type="number" min="0" max="100" step="5" aria-label="Weight: '+c[1]+'"><input id="s-c-'+c[0]+'" type="text" readonly tabindex="-1" aria-label="Total: '+c[1]+'" style="background:#eef1f6;font-weight:600;text-align:center;padding-left:4px;padding-right:4px"><select id="s-q-'+c[0]+'" aria-label="Reliability: '+c[1]+'" title="C — mostly the developer&#x27;s word" style="padding:8px 2px;text-align:center"><option value="A" title="A — documents and independent checks">A</option><option value="B" title="B — partly confirmed, independent sources exist">B</option><option value="C" selected title="C — mostly the developer&#x27;s word">C</option><option value="D" title="D — marketing promises">D</option></select></div>';});
+  rows.innerHTML=h;rows.addEventListener("change",function(e){if(e.target.tagName==="SELECT")calc();});
+  var strat=document.getElementById("s-strat");var QL={"A": "A — documents and independent checks", "B": "B — partly confirmed, independent sources exist", "C": "C — mostly the developer's word", "D": "D — marketing promises"},QR={"A": "the score is confirmed by documents", "B": "the score is partly confirmed", "C": "the score is mostly based on the developer's word", "D": "the score is based on promises"};
   function v(id,lo,hi){var x=parseFloat(document.getElementById(id).value);if(!isFinite(x))x=lo;return Math.max(lo,Math.min(hi,x));}
   function f1(x){return x.toFixed(1);}
   function setW(){document.getElementById("s-basenote").hidden=strat.value!=="base";W[strat.value].forEach(function(w,i){document.getElementById("s-w-"+C[i][0]).value=w;});}
@@ -583,7 +587,7 @@ The model helps compare properties but does not replace a legal check, an inspec
     var stop=document.getElementById("s-stop").checked,rsb=strat.value==="resale"&&(document.getElementById("l-resale")||{}).value==="-2";var rsc=strat.value==="resale"&&document.getElementById("s-r-price").dataset.secstop==="1";
     if(ws>0&&ws!==100)S=S*100/ws;
     var tot=document.getElementById("s-total"),gr=(Math.round(S*10)/10>=7.9&&!stop&&!rsb&&!rsc&&!crit.length);tot.innerHTML='<span style="color:'+(gr?"#2e9e4f":"inherit")+'">'+f1(S)+'</span> out of 10';
-    document.getElementById("s-contrib").innerHTML=ch;
+    var QV={A:4,B:3,C:2,D:1},qs=0,qw=0;C.forEach(function(c){var e=document.getElementById("s-q-"+c[0]);if(!e)return;e.title=QL[e.value];var w=v("s-w-"+c[0],0,100);qs+=w*QV[e.value];qw+=w;});var qa=qw?qs/qw:2,ql=qa>=3.5?"A":qa>=2.5?"B":qa>=1.5?"C":"D",qc={A:"#2e9e4f",B:"#6b8e23",C:"#b9770e",D:"#c0392b"}[ql];document.getElementById("s-rel").innerHTML="<b style='color:"+qc+"'>"+"Reliability"+" "+ql+"</b> — "+QR[ql];if(stop||rsb||rsc){tot.innerHTML='<span style="color:#c0392b">'+"Not admitted"+'</span>';}document.getElementById("s-contrib").innerHTML=ch;
     var ws_el=document.getElementById("s-wsum");ws_el.textContent=ws+"%";ws_el.style.color=ws===100?"":"#c0392b";
     var vd;
     if(stop) vd="<b style='color:#c0392b'>Stop factor: the property is not considered, regardless of the score</b>";
