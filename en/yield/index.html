@@ -279,6 +279,71 @@ footer{border-top:1px solid var(--line);background:var(--card)}
   <p class="rule-box"><b>RULE:</b> a strong asset + an attractive price = a potentially good investment. A strong asset + an inflated price = good property but a bad deal. So first score the property in the <a href="../score/">scoring model</a>, then calculate the money here.</p>
   <p>The figures in the fields are an example — enter your own. The calculation is monthly: payments during construction, rent after handover, sale at the end of the period.</p>
   </div>
+  <div id="ai-prompt" style="margin:1rem 0 0;max-width:900px;box-sizing:border-box;padding:16px 18px;border:2px solid #b8e994;border-radius:12px;background:#f6fbf2"><p style="margin:0 0 6px;font-weight:700">Don’t want to deal with the numbers? Copy the AI prompt</p><p style="margin:0 0 12px;font-size:.92rem;color:var(--muted)">Paste it into any AI chat (ChatGPT, Claude, DeepSeek) together with the brochure, price list and payment schedule — the AI will take the figures from the materials, calculate the deal with this model and ask for anything missing. If you fill in the calculator below first, your figures and its result will also go into the prompt, and the AI will check its calculation against it. Check the result: AI can make mistakes.</p><button type="button" id="ai-copy" style="font:inherit;font-weight:600;padding:8px 16px;border-radius:8px;border:0;background:#2e9e4f;color:#fff;cursor:pointer">Copy prompt</button><details style="margin-top:12px"><summary style="cursor:pointer;font-size:.92rem">Show the prompt text</summary><textarea id="ai-text" readonly style="width:100%;box-sizing:border-box;height:320px;margin-top:8px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid #ccd;border-radius:8px;background:#fff;resize:vertical">You are a financial analyst of property deals in Phuket. Calculate the return on the deal using the My Thai View model (mythaiview.ru/en/yield/). All the model's rules are below. Follow them strictly, month by month, and do not invent data.
+
+STEP 1. COLLECT THE DATA
+Take everything you can from the materials I attach (brochure, price list, payment schedule, management contract). Then ask me, in one list, only for what is missing. If I don't know, use the default value in brackets and mark it as an assumption.
+
+Purchase:
+— price, ฿; area, m²; official appraised value, ฿ (if unknown — equal to the price);
+— form of ownership: freehold / leasehold;
+— buyer's share of the transfer fee, % (50);
+— sinking fund at purchase, ฿/m² (500); furniture if not included, ฿ (0); other costs — lawyer, money transfer, ฿ (50,000);
+— months until handover (0 — completed property); down payment, %; payment at handover, %; the rest — equal payments during construction.
+
+Income — one of three options:
+— short-term via a management company: nightly rate and occupancy in high season (November–April, 181 nights) and low season (May–October, 184 nights); booking platform commissions, % (15); owner's share after the operator, % (60); nights of personal use in high season (0);
+— long-term rental: monthly rent, ฿; months rented per year (11); agent commission, % of rent (8);
+— guaranteed return: % of price per year, years of guarantee; return after the guarantee, % of price per year — a realistic estimate, not a promise.
+Rent growth per year, % (2). Return in the developer's brochure, % — if stated.
+
+Owner costs: common area fee, ฿/m² per month; utilities, insurance, minor repairs, ฿ per year (12,000); furniture replacement reserve, % of income (3); land and building tax, % of appraised value (0.02); cost growth per year, % (3).
+
+Tax on rental income: non-resident — 15% withheld from income / progressive scale with a 30% deduction (tax return, no other income in Thailand) / own rate.
+
+Sale: after how many years from purchase; price growth per year, % (2); agent commission, % (3); whether I am registered in the house book (tabien baan) for a year or more.
+Comparison: alternative return, % per year (3) — a deposit, bonds or another way to invest the same money.
+
+STEP 2. PURCHASE
+Buyer's transfer fee: freehold — 2% of the appraised value × buyer's share; leasehold — 1.1% of the price (lease registration 1% + stamp duty 0.1%) × buyer's share.
+Full cost = price + transfer fee + sinking fund × area + furniture + other costs.
+Cash flow: month 0 — down payment and other costs; months 1…(M−1) — equal payments; month M (handover) — payment at handover, transfer fee, sinking fund, furniture. For a completed property — everything in month 0.
+
+STEP 3. RENT (from month M+1; rental year k counts from handover)
+— Short-term: owner's income = [(181 − owner nights) × high-season occupancy × nightly rate + 184 × low-season occupancy × nightly rate] × (1 − platform commissions) × owner's share × (1 + growth)^(k−1).
+— Long-term: monthly rent × months rented × (1 − agent commission) × (1 + growth)^(k−1).
+— Guarantee: during the guarantee — % × price, no growth; after it — return after the guarantee × price × (1 + growth)^(years after the guarantee).
+Annual costs = (common area fee × area × 12 + utilities) × (1 + cost growth)^(k−1) + furniture reserve × income + land and building tax × appraised value.
+Tax: non-resident — 15% of income; on the scale — tax on (income × 0.7) on the scale 0–150,000 — 0%; up to 300,000 — 5%; up to 500,000 — 10%; up to 750,000 — 15%; up to 1,000,000 — 20%; up to 2,000,000 — 25%; up to 5,000,000 — 30%; above — 35%; own rate — % of income.
+Net income = income − costs − tax; monthly — 1/12 of the annual amount.
+
+STEP 4. SALE (month T = years × 12)
+If T is less than or equal to M, it is an assignment before handover: say that it is taxed under the general rules and this model does not calculate it.
+Sale price = price × (1 + price growth)^years. The holding period for tax counts from handover; years held = round up (months held / 12), no more than 10.
+Freehold, seller is an individual:
+— if held for 5 years or more or registered in the house book for a year or more — stamp duty 0.5%, otherwise specific business tax 3.3%; both on the higher of the sale price and the appraised value;
+— income tax: deduct expenses by holding period from the appraised value (1 year — 92%, 2 — 84%, 3 — 77%, 4 — 71%, 5 — 65%, 6 — 60%, 7 — 55%, 8 or more — 50%), divide the rest by the years held, apply the scale with 5% from the first baht (up to 300,000 — 5%, then as in step 3), multiply by the years held; no more than 20% of the appraised value;
+— seller's transfer fee: 2% of the appraised value × (1 − buyer's share).
+Leasehold: stamp duty 0.1% and registration fee 1% × (1 − buyer's share) of the sale price; income tax under the general rules — do not calculate it, say so.
+Agent commission — % of the sale price. Net proceeds = sale price − all seller costs.
+
+STEP 5. RESULT
+IRR: the monthly rate at which all monthly flows discounted at it sum to zero; annual IRR = (1 + monthly)^12 − 1. Calculate it precisely, not by eye.
+Verdict: negative profit — "the deal does not pay back within the chosen period"; IRR below the alternative — "even a good property can be a bad deal"; above the alternative by less than 2 p.p. — "the return is only slightly above the alternative — consider construction, operator and sale risks"; otherwise — "the return beats the alternative by N p.p.".
+Rule: a strong asset + an inflated price = good property but a bad deal.
+
+ANSWER FORMAT
+1. Annual IRR and verdict on the first line.
+2. Full purchase cost by item.
+3. First full year of renting: income, costs, tax, net income; income before costs as % of price; net return on everything invested.
+4. If the brochure states a return, compare: "the brochure says X%, the calculation gives Y% before costs and Z% net" and explain the difference.
+5. Sale: price, each tax and fee, commission, net proceeds.
+6. Total for the whole period: invested, received, profit, ROI.
+7. Cash flow table by year: payments, rent, sale, cumulative.
+8. Sensitivity: IRR with occupancy 10 p.p. lower and with 0% price growth per year.
+9. Which figures are assumptions, and what to check in the contract.
+Not included: exchange rates, a mortgage, tax in the country of tax residence, vacancies beyond the stated occupancy, major repairs.
+This is an educational calculation, not financial, tax or legal advice. Check the rates against official sources on the date of the deal.</textarea></details></div>
   <div class="calc" id="yc">
     <div>
       <div class="yg">PURCHASE</div>
@@ -438,5 +503,6 @@ footer{border-top:1px solid var(--line);background:var(--card)}
   calc();
 })();
 </script>
+<script>(function(){var b=document.getElementById("ai-copy"),t=document.getElementById("ai-text"),L=b.textContent,T=t.value,H="MY DATA FROM THE CALCULATOR ON THE SITE — use it and ask only for what is not here; if the attached materials show different figures, point out the discrepancy:\n{list}\nThe calculator on the site got an IRR of {irr} per year — check your calculation against it; if the difference is more than 0.2 p.p., find the reason.",Y="yes",N="no",R=new RegExp("^STEP 1\\.","m");function vis(e){while(e&&e.id!=="yc"){if(e.hidden)return false;e=e.parentElement;}return true;}var touched=false;function build(){if(!touched){t.value=T;return T;}var col=document.querySelector("#yc > div"),li=[];[].forEach.call(col.children,function(e){if(!vis(e))return;if(e.classList.contains("yg")){li.push("["+e.textContent.trim()+"]");return;}var c=e.querySelector("input,select"),l=e.querySelector("label");if(!c||!l)return;var lt=(l.childNodes[0]&&l.childNodes[0].textContent||l.textContent).trim(),v;if(c.tagName==="SELECT")v=c.options[c.selectedIndex].text;else if(c.type==="checkbox")v=c.checked?Y:N;else v=c.value;li.push("— "+lt+": "+v);});var y=window._y,irr=y&&y.irr!==null&&y.irr!==undefined?(y.irr*100).toFixed(1)+"%":"—";if("en"==="ru")irr=irr.replace(".",",");var h=H.replace("{list}",li.join("\n")).replace("{irr}",irr);var x=T.replace(R,function(m){return h+"\n\n"+m;});t.value=x;return x;}["input","change"].forEach(function(ev){document.getElementById("yc").addEventListener(ev,function(e){if(e.isTrusted)touched=true;setTimeout(build,0);});});window.addEventListener("load",build);b.addEventListener("click",function(){var x=build();function done(){b.textContent="✓ Copied";setTimeout(function(){b.textContent=L;},2000);}function fb(){var d=t.closest("details");if(d)d.open=true;t.focus();t.select();try{document.execCommand("copy");done();}catch(e){}}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(x).then(done,fb);}else fb();});})();</script>
 </body>
 </html>
