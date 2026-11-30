@@ -278,6 +278,71 @@ footer{border-top:1px solid var(--line);background:var(--card)}
   <p class="rule-box"><b>规则：</b>优质资产＋有吸引力的价格＝潜在的好投资。优质资产＋虚高的价格＝好房产，但是坏交易。因此请先在<a href="../score/">评估模型</a>中为房产打分，再在这里算钱。</p>
   <p>各栏中的数字只是示例，请填入您自己的数据。按月计算：施工期间付款，交房后出租，期末出售。</p>
   </div>
+  <div id="ai-prompt" style="margin:1rem 0 0;max-width:900px;box-sizing:border-box;padding:16px 18px;border:2px solid #b8e994;border-radius:12px;background:#f6fbf2"><p style="margin:0 0 6px;font-weight:700">不想自己研究数字？复制AI提示词</p><p style="margin:0 0 12px;font-size:.92rem;color:var(--muted)">将其粘贴到任意AI聊天工具（ChatGPT、Claude、DeepSeek），并附上宣传册、价目表和付款计划——AI会从资料中提取数字，按此模型计算这笔交易，并询问缺少的信息。如果先填写下方的计算器，您的数字和计算结果也会写入提示词，AI会与之核对自己的计算。请核对结果：AI可能出错。</p><button type="button" id="ai-copy" style="font:inherit;font-weight:600;padding:8px 16px;border-radius:8px;border:0;background:#2e9e4f;color:#fff;cursor:pointer">复制提示词</button><details style="margin-top:12px"><summary style="cursor:pointer;font-size:.92rem">显示提示词全文</summary><textarea id="ai-text" readonly style="width:100%;box-sizing:border-box;height:320px;margin-top:8px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid #ccd;border-radius:8px;background:#fff;resize:vertical">你是普吉岛房产交易的财务分析师。请按照“我眼中的泰国”的模型（mythaiview.ru/zh/yield/）计算这笔交易的收益。以下是该模型的全部规则。请严格按规则逐月计算，不要编造数据。
+
+第1步：收集数据
+尽量从我提供的资料（宣传册、价目表、付款计划、与管理公司的合同）中获取信息。然后用一个清单只问我缺少的内容。如果我不知道，请使用括号中的默认值，并标明为假设。
+
+购买：
+— 价格（泰铢）；面积（平方米）；官方评估价（泰铢）（未知时等于价格）；
+— 产权形式：永久产权 / 租赁产权；
+— 买方承担的过户费比例，%（50）；
+— 购房时缴纳的维修基金（泰铢/平方米）（500）；价格不含家具时的家具费用（泰铢）（0）；其他费用——律师、汇款（泰铢）（50,000）；
+— 距交房的月数（0 — 现房）；首付，%；交房时付款，%；其余部分在施工期间等额支付。
+
+收入——三种方式之一：
+— 通过管理公司短租：旺季（11月–4月，181晚）和淡季（5月–10月，184晚）的每晚价格和入住率；订房平台佣金，%（15）；扣除运营方分成后业主所得比例，%（60）；旺季自住晚数（0）；
+— 长租：月租金（泰铢）；每年出租月数（11）；中介佣金，占租金%（8）；
+— 保证收益：每年占价格%，保证年数；保证期后的收益，每年占价格%——现实估计，而不是承诺。
+租金年增长率，%（2）。开发商宣传册中的收益率，%——如有。
+
+业主费用：公共区域费（泰铢/平方米/月）；水电、保险、小修（泰铢/年）（12,000）；家具更新储备金，占收入%（3）；土地和建筑物税，占评估价%（0.02）；费用年增长率，%（3）。
+
+租金收入税：非居民——从收入中预扣15% / 按累进税率并扣除30%（报税，在泰国无其他收入）/ 自定税率。
+
+出售：购买后几年出售；价格年增长率，%（2）；中介佣金，%（3）；是否在该房产登记户籍（tabien baan）一年及以上。
+比较：其他投资收益，每年%（3）——存款、债券或同一笔钱的其他投资方式。
+
+第2步：购买
+买方过户费：永久产权——评估价的2% × 买方比例；租赁产权——价格的1.1%（租赁登记1%＋印花税0.1%）× 买方比例。
+总成本 = 价格 + 过户费 + 维修基金 × 面积 + 家具 + 其他费用。
+现金流：第0个月——首付和其他费用；第1…(M−1)个月——等额付款；第M个月（交房）——交房时付款、过户费、维修基金、家具。现房——全部在第0个月。
+
+第3步：出租（从第M+1个月开始；出租年k从交房起算）
+— 短租：业主收入 = [(181 − 业主自住晚数) × 旺季入住率 × 每晚价格 + 184 × 淡季入住率 × 每晚价格] × (1 − 平台佣金) × 业主比例 × (1 + 增长率)^(k−1)。
+— 长租：月租金 × 出租月数 × (1 − 中介佣金) × (1 + 增长率)^(k−1)。
+— 保证收益：保证期内——% × 价格，不增长；之后——保证期后收益 × 价格 × (1 + 增长率)^(保证期后的年数)。
+年度费用 = (公共区域费 × 面积 × 12 + 水电等) × (1 + 费用增长率)^(k−1) + 家具储备金 × 收入 + 土地和建筑物税 × 评估价。
+税：非居民——收入的15%；累进税率——对(收入 × 0.7)按以下税率计税：0–150,000 — 0%；300,000以内 — 5%；500,000以内 — 10%；750,000以内 — 15%；1,000,000以内 — 20%；2,000,000以内 — 25%；5,000,000以内 — 30%；以上 — 35%；自定税率——收入的%。
+净收入 = 收入 − 费用 − 税；每月为年度金额的1/12。
+
+第4步：出售（第T个月，T = 年数 × 12）
+如果T小于或等于M，即为交房前的合同转让：说明其按一般规定纳税，本模型不计算。
+出售价格 = 价格 × (1 + 价格增长率)^年数。计税持有期从交房起算；持有年数 = 向上取整(持有月数 / 12)，不超过10。
+永久产权，卖方为个人：
+— 持有5年及以上或登记户籍一年及以上——印花税0.5%，否则特别营业税3.3%；均按出售价格和评估价中较高者计算；
+— 所得税：从评估价中按持有期扣除费用（1年 — 92%，2年 — 84%，3年 — 77%，4年 — 71%，5年 — 65%，6年 — 60%，7年 — 55%，8年及以上 — 50%），余额除以持有年数，按从第一泰铢起5%的税率计算（300,000以内 — 5%，之后同第3步），再乘以持有年数；不超过评估价的20%；
+— 卖方过户费：评估价的2% × (1 − 买方比例)。
+租赁产权：按出售价格计算印花税0.1%和登记费1% × (1 − 买方比例)；所得税按一般规定——不计算，但要说明。
+中介佣金——出售价格的%。到手金额 = 出售价格 − 卖方全部费用。
+
+第5步：结果
+IRR：使所有按月现金流折现后合计为零的月利率；年化IRR = (1 + 月利率)^12 − 1。请精确计算，不要估算。
+结论：利润为负——“在所选期限内无法收回投资”；IRR低于其他投资——“即使是好房产也可能是坏交易”；高于其他投资不足2个百分点——“收益仅略高于其他投资——请考虑施工、运营方和出售的风险”；否则——“收益比其他投资高N个百分点”。
+规则：优质资产＋虚高的价格＝好房产，但是坏交易。
+
+回答格式
+1. 第一行给出年化IRR和结论。
+2. 购房总成本明细。
+3. 第一个完整出租年：收入、费用、税、净收入；扣除费用前收入占价格的%；全部投入的净收益率。
+4. 如果宣传册写明了收益率，请比较：“宣传册为X%，计算结果扣除费用前为Y%，净收益为Z%”，并解释差异原因。
+5. 出售：价格、各项税费、佣金、到手金额。
+6. 整个期限合计：投入、收回、利润、ROI。
+7. 逐年现金流表：付款、租金、出售、累计。
+8. 敏感性：入住率降低10个百分点时的IRR，以及价格年增长0%时的IRR。
+9. 哪些数字是假设，合同中需要核实什么。
+未考虑：汇率、贷款、税务居住国的税、超出所填入住率的空置期、大修。
+这是学习用计算，不是财务、税务或法律咨询。请在交易日期按官方来源核实费率。</textarea></details></div>
   <div class="calc" id="yc">
     <div>
       <div class="yg">购买</div>
@@ -437,5 +502,6 @@ footer{border-top:1px solid var(--line);background:var(--card)}
   calc();
 })();
 </script>
+<script>(function(){var b=document.getElementById("ai-copy"),t=document.getElementById("ai-text"),L=b.textContent,T=t.value,H="我在网站计算器中填写的数据——请使用这些数据，只问这里没有的内容；如果所附资料中的数字不同，请指出差异：\n{list}\n网站计算器得出的IRR为每年{irr}——请与之核对您的计算；如果相差超过0.2个百分点，请找出原因。",Y="是",N="否",R=new RegExp("^第1步","m");function vis(e){while(e&&e.id!=="yc"){if(e.hidden)return false;e=e.parentElement;}return true;}var touched=false;function build(){if(!touched){t.value=T;return T;}var col=document.querySelector("#yc > div"),li=[];[].forEach.call(col.children,function(e){if(!vis(e))return;if(e.classList.contains("yg")){li.push("["+e.textContent.trim()+"]");return;}var c=e.querySelector("input,select"),l=e.querySelector("label");if(!c||!l)return;var lt=(l.childNodes[0]&&l.childNodes[0].textContent||l.textContent).trim(),v;if(c.tagName==="SELECT")v=c.options[c.selectedIndex].text;else if(c.type==="checkbox")v=c.checked?Y:N;else v=c.value;li.push("— "+lt+": "+v);});var y=window._y,irr=y&&y.irr!==null&&y.irr!==undefined?(y.irr*100).toFixed(1)+"%":"—";if("zh"==="ru")irr=irr.replace(".",",");var h=H.replace("{list}",li.join("\n")).replace("{irr}",irr);var x=T.replace(R,function(m){return h+"\n\n"+m;});t.value=x;return x;}["input","change"].forEach(function(ev){document.getElementById("yc").addEventListener(ev,function(e){if(e.isTrusted)touched=true;setTimeout(build,0);});});window.addEventListener("load",build);b.addEventListener("click",function(){var x=build();function done(){b.textContent="✓ 已复制";setTimeout(function(){b.textContent=L;},2000);}function fb(){var d=t.closest("details");if(d)d.open=true;t.focus();t.select();try{document.execCommand("copy");done();}catch(e){}}if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(x).then(done,fb);}else fb();});})();</script>
 </body>
 </html>
