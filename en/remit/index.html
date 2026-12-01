@@ -271,80 +271,83 @@ footer{border-top:1px solid var(--line);background:var(--card)}
 
 <main>
 
+<style>
+.flow{max-width:780px;margin:1.2rem 0 1.6rem}
+.fs{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:0 14px;align-items:center}
+.fq{background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:12px 16px}
+.fq .n{font-family:var(--display);font-size:.8rem;color:var(--blue);letter-spacing:.02em}
+.fq b{display:block;font-size:1.02rem;line-height:1.35;margin:.15rem 0}
+.fq small{color:var(--muted);font-size:.85rem;line-height:1.4;display:block}
+.fno{display:flex;align-items:center;gap:8px}
+.fno .ar{flex:0 0 auto;font-size:.8rem;font-weight:700;color:var(--ok);white-space:nowrap}
+.fno .ar:after{content:" →"}
+.fend{border-radius:12px;padding:10px 14px;font-weight:600;line-height:1.35;font-size:.95rem}
+.fend small{display:block;font-weight:400;font-size:.82rem;opacity:.9}
+.fend.ok{background:var(--ok-soft);color:var(--ok);border:2px solid var(--ok)}
+.fend.tax{background:var(--warn-soft);color:var(--warn);border:2px solid var(--warn)}
+.fend.start{background:var(--accent-soft);color:var(--ink);border:2px solid var(--accent)}
+.fdn{height:34px;margin-left:30px;border-left:3px solid var(--blue);position:relative}
+.fdn span{position:absolute;left:10px;top:7px;font-size:.8rem;font-weight:700;color:var(--blue)}
+.fdn:after{content:"";position:absolute;left:-8px;bottom:-2px;border:6.5px solid transparent;border-top:9px solid var(--blue)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:780px;margin:1rem 0}
+.split>div{border-radius:12px;padding:12px 16px;border:2px solid}
+.split .g{border-color:var(--ok);background:var(--ok-soft)}
+.split .r{border-color:var(--warn);background:var(--warn-soft)}
+.split h3{margin:0 0 .4rem;font-size:1rem}
+.split .g h3{color:var(--ok)} .split .r h3{color:var(--warn)}
+.split ul{margin:0;padding-left:1.1rem}.split li{margin:.2rem 0;font-size:.95rem}
+.exg{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:780px;margin:1rem 0}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.ex h3{margin:0 0 .3rem;font-size:1rem}
+.ex p{margin:.2rem 0 .6rem;font-size:.92rem;color:var(--muted)}
+.path{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:.4rem 0}
+.path i{font-style:normal;font-size:.82rem;padding:3px 9px;border-radius:999px;background:var(--blue-soft);color:var(--blue);font-weight:600}
+.path i.ok{background:var(--ok-soft);color:var(--ok)} .path i.tx{background:var(--warn-soft);color:var(--warn)}
+.path em{font-style:normal;color:var(--muted);font-size:.8rem}
+.mbar{display:flex;height:30px;border-radius:8px;overflow:hidden;margin:.5rem 0 .3rem;font-size:.78rem;font-weight:700}
+.mbar span{display:flex;align-items:center;justify-content:center;color:#fff;white-space:nowrap;padding:0 6px}
+.mbar .g{background:#2e8a52}.mbar .r{background:#b84a3e}
+.rz{font-weight:700;font-size:.95rem}.rz.ok{color:var(--ok)}.rz.tx{color:var(--warn)}
+.prep{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:780px;margin:1rem 0}
+.prep div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.88rem;line-height:1.4}
+.prep b{display:block;font-size:.92rem;margin-bottom:.15rem}
+@media (max-width:700px){.fs{grid-template-columns:1fr}.fno{margin:8px 0 0 30px}.split,.exg{grid-template-columns:1fr}.prep{grid-template-columns:1fr 1fr}}
+</style>
 <section class="view active" id="v-remit">
   <div class="prose">
   <span class="stamp">Checked on 2 December 2026</span>
   <h1>Case: you transferred money to Thailand to buy property</h1>
-  <p class="lead">Do you have to pay tax on it? A step-by-step answer.</p>
-
-  <div class="note blue"><div class="note-title">The situation</div>
-    <p>You are buying a condo or a villa in Thailand and send the money from abroad: from your own account, from selling an asset, from a loan or from relatives. The bank confirms the transfer and the Land Department registers your ownership.</p></div>
-
-  <h2>The question</h2>
-  <p>Do you have to pay Thai personal income tax on the amount you transferred?</p>
-
-  <h2>Short answer</h2>
-  <div class="note ok"><p><b>Buying property does not create a tax by itself.</b> Tax can arise only on the part of the transfer that is <b>income earned on or after 1 January 2024</b>, and only if you were a Thai <b>tax resident</b> (180 days or more) both in the year the income was earned and in the year of the transfer. Savings from before 2024, return of capital, loans and gifts within the limits are not taxed. The burden of proving where the money came from is on you.</p></div>
-
-  <h2>Step by step</h2>
-  <h3>Step 1. Were you a resident in the year of the transfer?</h3>
-  <p>Count your days in Thailand in the calendar year of the transfer. Under 180: you are a non-resident and foreign money brought in that year is not taxed, so <b>there is no tax</b>. 180 or more: go to step 2. More in <a href="../residency/">Residency</a>.</p>
-
-  <h3>Step 2. When, and in what status, was this money earned?</h3>
-  <ul>
-    <li><b>Before 1 January 2024</b>: not taxed (Order Por. 162/2566), provided you can prove it.</li>
-    <li><b>In a year when you were a non-resident</b>: not taxed, whenever you bring it in.</li>
-    <li><b>From 2024, in a year when you were a resident</b>: go to step 3.</li>
-  </ul>
-
-  <h3>Step 3. Is it income or capital?</h3>
-  <div class="tbl"><table>
-    <thead><tr><th>Where the money comes from</th><th>Is it taxed</th></tr></thead>
-    <tbody>
-      <tr><td>Savings held in the account on 31.12.2023</td><td>No</td></tr>
-      <tr><td>Salary, dividends, interest, rent received from 2024</td><td>Yes, at 0–35%</td></tr>
-      <tr><td>Sale of an apartment, shares or a business abroad from 2024</td><td>Only the gain. The amount up to the purchase price is a return of capital</td></tr>
-      <tr><td>Loan or mortgage from a foreign bank</td><td>No: a loan is not income</td></tr>
-      <tr><td>Gift from parents, children or a spouse</td><td>No up to ฿20 million a year, 5% above</td></tr>
-      <tr><td>Gift from other people by custom or on an occasion</td><td>No up to ฿10 million a year, 5% above</td></tr>
-      <tr><td>Inheritance</td><td>Not subject to income tax</td></tr>
-    </tbody>
-  </table></div>
-
-  <h3>Step 4. Do you have an exemption?</h3>
-  <ul>
-    <li><b>LTR visa</b> in the Wealthy Global Citizen, Wealthy Pensioner and Work-from-Thailand Professional categories: foreign income is exempt (Royal Decree No. 743). More in <a href="../visas/">Visas and benefits</a>.</li>
-    <li><b>Tax paid abroad</b> on the same income is credited under your country's double tax agreement with Thailand.</li>
-  </ul>
-
-  <h2>Examples</h2>
-  <p><b>1. Non-resident.</b> Alex bought a condo for ฿6 million in 2026 and spent 120 days in Thailand. No tax: he was a non-resident in the year of the transfer.</p>
-  <p><b>2. Old savings.</b> Maria has lived in Phuket since 2023. In 2026 she transferred ฿8 million from an account where the money had been since before 2024, and kept the statement for 31.12.2023. No tax.</p>
-  <p><b>3. Mixed transfer.</b> Anna was a resident in 2025 and 2026. In 2026 she transferred ฿5 million: ฿3 million of pre-2024 savings and ฿2 million of rent from her apartment abroad received in 2025. Only the ฿2 million is taxed. Minus the standard 30% rental expense (฿600,000) and the ฿60,000 personal allowance, ฿1,340,000 remains. Tax on the scale is <b>฿200,000</b>, less the tax already paid on that rent in the country where the apartment is.</p>
-  <p><b>4. Selling an apartment abroad.</b> Oliver was a resident in 2025 and 2026. In 2025 he sold an apartment abroad for the equivalent of ฿9 million, bought earlier for ฿6 million, and in 2026 transferred all ฿9 million for a condo. ฿6 million is a return of capital and is not taxed. The ฿3 million gain may be taxable income, after expenses and a credit for foreign tax.</p>
-
-  <h2>What to prepare</h2>
-  <ul>
-    <li>The bank's <b>FET form</b> for transfers of $50,000 or more, or a bank confirmation for smaller amounts. The Land Department needs it for a condo under the foreign quota, and it is also a record of the date and amount of the transfer.</li>
-    <li>A statement for 31.12.2023 for the account you are moving old savings from.</li>
-    <li>Purchase and sale contracts for the asset abroad, if you are sending sale proceeds.</li>
-    <li>A loan agreement, a deed of gift and proof of the family relationship, if relevant.</li>
-    <li>Proof of tax paid abroad.</li>
-    <li>A count of your days in Thailand for each year: passport stamps or immigration records.</li>
-  </ul>
-
-  <h2>Common mistakes</h2>
-  <ul>
-    <li><b>Mixing old savings and new income in one account.</b> Then it is hard to prove that the savings were what you sent. Keep the "old" money in a separate account.</li>
-    <li><b>Assuming a transfer "for a condo purchase" is exempt.</b> The purpose does not matter; the origin of the money does.</li>
-    <li><b>Counting on a "two-year window".</b> The draft exemption for income brought in during the year it is earned or the next year had not become law as of December 2026.</li>
-    <li><b>Forgetting about instalments.</b> With an off-plan purchase every payment is a separate transfer, and residency is checked for each year.</li>
-    <li><b>Ignoring cards.</b> Cash withdrawals with a foreign card and paying with it in Thailand also count as bringing money in.</li>
-  </ul>
-
-  <h2>If tax is due</h2>
-  <p>You need a Thai tax identification number (TIN). The income goes in a PND 90 return by 31 March of the following year (the online deadline is usually 8 days later), and the tax is paid. You can work out the amount in the <a href="../pitcalc/">tax calculator</a>. Fees on registering the purchase are a separate topic, see <a href="../buying/">Buying and fees</a>.</p>
-
+  <p class="lead">Do you owe Thai income tax on it? Follow the chart.</p>
+  <div class="note ok"><p><b>Key point:</b> buying property does not create a tax by itself. Only the part of the transfer that is income earned from 2024, while you were a tax resident, is taxed.</p></div>
+  <h2>Decision chart</h2>
+  </div>
+  <div class="flow">
+    <div class="fend start" style="max-width:520px">You sent money from abroad to buy property</div>
+    <div class="fdn"></div>
+    <div class="fs"><div class="fq"><span class="n">Step 1</span><b>Did you spend 180 days or more in Thailand in the year of the transfer?</b><small>Days add up over the calendar year. <a href="../residency/">Residency</a></small></div><div class="fno"><span class="ar">No</span><div class="fend ok">No tax<small>you are a non-resident</small></div></div></div>
+    <div class="fdn"><span>Yes</span></div>
+    <div class="fs"><div class="fq"><span class="n">Step 2</span><b>Was the money earned on or after 1 January 2024, in a year when you were a resident?</b><small>Income from before 2024 is protected by Order Por. 162/2566</small></div><div class="fno"><span class="ar">No</span><div class="fend ok">No tax<small>old money or a non-resident year</small></div></div></div>
+    <div class="fdn"><span>Yes</span></div>
+    <div class="fs"><div class="fq"><span class="n">Step 3</span><b>Is it income: salary, dividends, interest, rent, gain on a sale?</b><small>Not income: savings, return of capital, a loan, a gift within the limit, inheritance</small></div><div class="fno"><span class="ar">No</span><div class="fend ok">No tax<small>it is capital, not income</small></div></div></div>
+    <div class="fdn"><span>Yes</span></div>
+    <div class="fs"><div class="fq"><span class="n">Step 4</span><b>Do you have an LTR visa exemption?</b><small>Wealthy Global Citizen, Wealthy Pensioner, Work-from-Thailand Professional. <a href="../visas/">Visas and benefits</a></small></div><div class="fno"><span class="ar">Yes</span><div class="fend ok">No tax<small>foreign income is exempt</small></div></div></div>
+    <div class="fdn"><span>No</span></div>
+    <div class="fend tax" style="max-width:520px">Tax at 0–35% on this part only<small>less tax paid abroad under your country's double tax agreement with Thailand</small></div>
+  </div>
+  <div class="prose"><h2>Where the money comes from</h2></div>
+  <div class="split"><div class="g"><h3>✓ Not taxed</h3><ul><li>Savings held in the account on 31.12.2023</li><li>Income earned in a year when you were a non-resident</li><li>Return of capital: the purchase price of an asset you sold</li><li>A loan or mortgage from a foreign bank</li><li>A gift from parents, children or a spouse — up to ฿20 million a year</li><li>A customary gift from others — up to ฿10 million a year</li><li>Inheritance</li></ul></div><div class="r"><h3>✕ Taxed if earned from 2024 in a resident year</h3><ul><li>Salary and bonuses</li><li>Dividends and interest</li><li>Rent from property abroad</li><li>Gain on selling an apartment, shares or a business</li><li>Gifts above the limit — 5% on the excess</li></ul></div></div>
+  <div class="prose"><h2>The cases on the chart</h2></div>
+  <div class="exg">
+    <div class="ex"><h3>Alex: non-resident</h3><p>Bought a condo for ฿6 million in 2026, spent 120 days in Thailand.</p><div class="path"><i class="">120 days</i><em>→</em><i class="ok">Step 1: no</i></div><div class="rz ok">✓ No tax</div></div>
+    <div class="ex"><h3>Maria: old savings</h3><p>Has lived in Phuket since 2023; in 2026 transferred ฿8 million from an account where the money had been since before 2024.</p><div class="path"><i class="">200 days</i><em>→</em><i class="">Step 1: yes</i><em>→</em><i class="ok">Step 2: no — pre-2024</i></div><div class="rz ok">✓ No tax</div></div>
+    <div class="ex"><h3>Anna: mixed transfer</h3><p>Resident in 2025 and 2026. Transferred ฿5 million in 2026.</p><div class="path"><i class="ok">savings → Step 2: no</i><em>→</em><i class="tx">2025 rent → Step 3: yes</i></div><div class="mbar"><span class="g" style="width:60%">฿3M savings</span><span class="r" style="width:40%">฿2M rent</span></div><div class="rz tx">✕ Tax ฿200,000 on the rent: ฿2M − 30% expenses − ฿60,000 allowance = ฿1.34M on the scale</div></div>
+    <div class="ex"><h3>Oliver: sold an apartment abroad</h3><p>Resident in 2025 and 2026. Sold for ฿9 million (bought for ฿6 million), transferred it all in 2026.</p><div class="path"><i class="ok">purchase price → capital</i><em>→</em><i class="tx">gain → income</i></div><div class="mbar"><span class="g" style="width:67%">฿6M capital</span><span class="r" style="width:33%">฿3M gain</span></div><div class="rz tx">✕ Only the ฿3M gain is taxed, with a credit for foreign tax</div></div>
+  </div>
+  <div class="prose"><h2>What to prepare</h2></div>
+  <div class="prep"><div><b>FET form</b>from the bank for transfers of $50,000 or more, or a bank confirmation for smaller amounts</div><div><b>Statement for 31.12.2023</b>for the account holding old savings</div><div><b>Contracts</b>sale of the asset, loan, gift</div><div><b>Tax paid abroad</b>proof of payment</div><div><b>Days in Thailand</b>passport stamps for each year</div><div><b>A separate account</b>do not mix old money with new income</div></div>
+  <div class="prose">
+  <h2>Common mistakes</h2><ul><li>A transfer "for a condo purchase" is not exempt: the origin of the money is what counts.</li><li>The "two-year window" had not become law as of December 2026 — do not rely on it.</li><li>With instalments every payment is a separate transfer, and residency is checked for each year.</li><li>Cash withdrawals and card payments in Thailand with a foreign card also count as bringing money in.</li></ul>
+  <h2>If tax is due</h2><p>You need a tax ID (TIN). The income goes in a PND 90 return by 31 March of the following year (online usually 8 days later). Work it out in the <a href="../pitcalc/">tax calculator</a>. Purchase fees are covered in <a href="../buying/">Buying and fees</a>.</p>
   <div class="note warn"><p>This is reference information, not tax advice. For a large purchase funded from mixed sources, check the calculation with a tax adviser before you transfer.</p></div>
   </div>
 </section>

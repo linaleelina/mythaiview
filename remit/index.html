@@ -272,80 +272,83 @@ footer{border-top:1px solid var(--line);background:var(--card)}
 
 <main>
 
+<style>
+.flow{max-width:780px;margin:1.2rem 0 1.6rem}
+.fs{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:0 14px;align-items:center}
+.fq{background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:12px 16px}
+.fq .n{font-family:var(--display);font-size:.8rem;color:var(--blue);letter-spacing:.02em}
+.fq b{display:block;font-size:1.02rem;line-height:1.35;margin:.15rem 0}
+.fq small{color:var(--muted);font-size:.85rem;line-height:1.4;display:block}
+.fno{display:flex;align-items:center;gap:8px}
+.fno .ar{flex:0 0 auto;font-size:.8rem;font-weight:700;color:var(--ok);white-space:nowrap}
+.fno .ar:after{content:" →"}
+.fend{border-radius:12px;padding:10px 14px;font-weight:600;line-height:1.35;font-size:.95rem}
+.fend small{display:block;font-weight:400;font-size:.82rem;opacity:.9}
+.fend.ok{background:var(--ok-soft);color:var(--ok);border:2px solid var(--ok)}
+.fend.tax{background:var(--warn-soft);color:var(--warn);border:2px solid var(--warn)}
+.fend.start{background:var(--accent-soft);color:var(--ink);border:2px solid var(--accent)}
+.fdn{height:34px;margin-left:30px;border-left:3px solid var(--blue);position:relative}
+.fdn span{position:absolute;left:10px;top:7px;font-size:.8rem;font-weight:700;color:var(--blue)}
+.fdn:after{content:"";position:absolute;left:-8px;bottom:-2px;border:6.5px solid transparent;border-top:9px solid var(--blue)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:780px;margin:1rem 0}
+.split>div{border-radius:12px;padding:12px 16px;border:2px solid}
+.split .g{border-color:var(--ok);background:var(--ok-soft)}
+.split .r{border-color:var(--warn);background:var(--warn-soft)}
+.split h3{margin:0 0 .4rem;font-size:1rem}
+.split .g h3{color:var(--ok)} .split .r h3{color:var(--warn)}
+.split ul{margin:0;padding-left:1.1rem}.split li{margin:.2rem 0;font-size:.95rem}
+.exg{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:780px;margin:1rem 0}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.ex h3{margin:0 0 .3rem;font-size:1rem}
+.ex p{margin:.2rem 0 .6rem;font-size:.92rem;color:var(--muted)}
+.path{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:.4rem 0}
+.path i{font-style:normal;font-size:.82rem;padding:3px 9px;border-radius:999px;background:var(--blue-soft);color:var(--blue);font-weight:600}
+.path i.ok{background:var(--ok-soft);color:var(--ok)} .path i.tx{background:var(--warn-soft);color:var(--warn)}
+.path em{font-style:normal;color:var(--muted);font-size:.8rem}
+.mbar{display:flex;height:30px;border-radius:8px;overflow:hidden;margin:.5rem 0 .3rem;font-size:.78rem;font-weight:700}
+.mbar span{display:flex;align-items:center;justify-content:center;color:#fff;white-space:nowrap;padding:0 6px}
+.mbar .g{background:#2e8a52}.mbar .r{background:#b84a3e}
+.rz{font-weight:700;font-size:.95rem}.rz.ok{color:var(--ok)}.rz.tx{color:var(--warn)}
+.prep{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:780px;margin:1rem 0}
+.prep div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.88rem;line-height:1.4}
+.prep b{display:block;font-size:.92rem;margin-bottom:.15rem}
+@media (max-width:700px){.fs{grid-template-columns:1fr}.fno{margin:8px 0 0 30px}.split,.exg{grid-template-columns:1fr}.prep{grid-template-columns:1fr 1fr}}
+</style>
 <section class="view active" id="v-remit">
   <div class="prose">
   <span class="stamp">Проверено 2 декабря 2026 года</span>
   <h1>Ситуация: вы перевели в Таиланд деньги на покупку недвижимости</h1>
-  <p class="lead">Нужно ли платить с них налог? Разбираем по шагам.</p>
-
-  <div class="note blue"><div class="note-title">Ситуация</div>
-    <p>Вы покупаете квартиру или виллу в Таиланде и переводите на неё деньги из-за рубежа: со своего счёта, от продажи имущества, в кредит или от родственников. Банк выдаёт подтверждение перевода, Земельный департамент регистрирует право собственности.</p></div>
-
-  <h2>Вопрос</h2>
-  <p>Должны ли вы платить в Таиланде подоходный налог с суммы, которую перевели?</p>
-
-  <h2>Короткий ответ</h2>
-  <div class="note ok"><p><b>Сама покупка недвижимости налог не создаёт.</b> Налог может возникнуть только с той части перевода, которая является <b>доходом, полученным с 1 января 2024 года</b>, и только если вы были <b>налоговым резидентом</b> Таиланда (180 дней и больше) и в год получения дохода, и в год перевода. Накопления до 2024 года, возврат капитала, кредит и подарки в пределах лимитов не облагаются. Доказывать происхождение денег придётся вам.</p></div>
-
-  <h2>Решение по шагам</h2>
-  <h3>Шаг 1. Были ли вы резидентом в год перевода?</h3>
-  <p>Посчитайте дни в Таиланде за календарный год, в котором переводили деньги. Меньше 180 — вы нерезидент, и иностранные деньги в этом году не облагаются: <b>налога нет</b>. 180 и больше — переходите к шагу 2. Подробнее — <a href="../residency/">Резидентство</a>.</p>
-
-  <h3>Шаг 2. Когда и в каком статусе получены эти деньги?</h3>
-  <ul>
-    <li><b>До 1 января 2024 года</b> — не облагаются (приказ Пор. 162/2566), если вы можете это доказать.</li>
-    <li><b>В год, когда вы были нерезидентом</b>, — не облагаются, когда бы вы их ни перевели.</li>
-    <li><b>С 2024 года, в год, когда вы были резидентом</b>, — переходите к шагу 3.</li>
-  </ul>
-
-  <h3>Шаг 3. Это доход или капитал?</h3>
-  <div class="tbl"><table>
-    <thead><tr><th>Откуда деньги</th><th>Облагается ли</th></tr></thead>
-    <tbody>
-      <tr><td>Накопления, которые были на счёте на 31.12.2023</td><td>Нет</td></tr>
-      <tr><td>Зарплата, дивиденды, проценты, аренда, полученные с 2024 года</td><td>Да, по шкале 0–35%</td></tr>
-      <tr><td>Продажа квартиры, акций, бизнеса за рубежом с 2024 года</td><td>Только прибыль. Сумма в пределах цены покупки — возврат капитала</td></tr>
-      <tr><td>Кредит или ипотека иностранного банка</td><td>Нет: заём не доход</td></tr>
-      <tr><td>Подарок от родителей, детей или супруга</td><td>Нет до 20 млн ฿ в год, сверх — 5%</td></tr>
-      <tr><td>Подарок от других людей по обычаю или поводу</td><td>Нет до 10 млн ฿ в год, сверх — 5%</td></tr>
-      <tr><td>Наследство</td><td>Подоходным налогом не облагается</td></tr>
-    </tbody>
-  </table></div>
-
-  <h3>Шаг 4. Есть ли у вас льгота?</h3>
-  <ul>
-    <li><b>Виза LTR</b> категорий Wealthy Global Citizen, Wealthy Pensioner и Work-from-Thailand Professional: иностранный доход освобождён (Королевский указ № 743). Подробнее — <a href="../visas/">Визы и льготы</a>.</li>
-    <li><b>Налог, уплаченный за рубежом</b> с того же дохода, засчитывается по соглашению об избежании двойного налогообложения. Для доходов из России — соглашение 1999 года, см. <a href="../russia/">РФ — Таиланд</a>.</li>
-  </ul>
-
-  <h2>Примеры</h2>
-  <p><b>1. Нерезидент.</b> Иван купил кондо за 6 млн ฿ в 2026 году и провёл в Таиланде 120 дней. Налога нет: в год перевода он нерезидент.</p>
-  <p><b>2. Старые накопления.</b> Мария живёт на Пхукете с 2023 года. В 2026 году она перевела 8 млн ฿ со счёта, где деньги лежали ещё до 2024 года, и сохранила выписку на 31.12.2023. Налога нет.</p>
-  <p><b>3. Смешанный перевод.</b> Анна — резидент в 2025 и 2026 годах. В 2026 году она перевела 5 млн ฿: 3 млн — накопления до 2024 года, 2 млн — аренда своей квартиры за рубежом, полученная в 2025 году. Облагаются только 2 млн ฿. Минус стандартные расходы на аренду 30% (600 000 ฿) и личный вычет 60 000 ฿ — остаётся 1 340 000 ฿. Налог по шкале — <b>200 000 ฿</b>, из него вычитается налог, уплаченный с этой аренды в стране, где сдаётся квартира.</p>
-  <p><b>4. Продажа квартиры за рубежом.</b> Олег — резидент в 2025 и 2026 годах. В 2025 году он продал квартиру за рубежом за эквивалент 9 млн ฿, купленную раньше за 6 млн ฿, и в 2026 году перевёл все 9 млн ฿ на кондо. 6 млн ฿ — возврат капитала, они не облагаются. Облагаемым доходом может быть прибыль 3 млн ฿, с учётом расходов и зачёта иностранного налога.</p>
-
-  <h2>Что подготовить</h2>
-  <ul>
-    <li><b>FET-форму</b> банка для переводов от $50 000 или подтверждение банка для меньших сумм. Земельный департамент требует её для кондо по иностранной квоте, и она же — запись о дате и сумме перевода.</li>
-    <li>Выписку на 31.12.2023 по счёту, с которого переводите старые накопления.</li>
-    <li>Договоры покупки и продажи имущества за рубежом, если переводите деньги от продажи.</li>
-    <li>Кредитный договор, договор дарения и документы о родстве, если они есть.</li>
-    <li>Подтверждение уплаты налога за рубежом.</li>
-    <li>Подсчёт дней в Таиланде за каждый год: отметки в паспорте или данные иммиграции.</li>
-  </ul>
-
-  <h2>Частые ошибки</h2>
-  <ul>
-    <li><b>Смешивать на одном счёте</b> старые накопления и новый доход. Тогда трудно доказать, что переведены именно накопления. Держите «старые» деньги на отдельном счёте.</li>
-    <li><b>Считать, что перевод «на покупку квартиры» освобождён.</b> Цель перевода значения не имеет, важно происхождение денег.</li>
-    <li><b>Рассчитывать на «двухлетнее окно».</b> Проект освобождения дохода, ввезённого в год получения или в следующем году, на декабрь 2026 года законом не стал.</li>
-    <li><b>Забывать про рассрочку.</b> При покупке на этапе строительства каждый платёж — отдельный перевод, и резидентство проверяется за каждый год.</li>
-    <li><b>Не учитывать карты.</b> Снятие наличных с иностранной карты и оплата ею в Таиланде тоже считаются ввозом денег.</li>
-  </ul>
-
-  <h2>Если налог всё-таки есть</h2>
-  <p>Нужен тайский налоговый номер (TIN). Доход указывают в декларации ПНД 90 до 31 марта следующего года (онлайн срок обычно на 8 дней дольше) и уплачивают налог. Посчитать сумму можно в <a href="../pitcalc/">калькуляторе налога</a>. Сборы при регистрации покупки — отдельная тема, см. <a href="../buying/">Покупка и сборы</a>.</p>
-
+  <p class="lead">Нужно ли платить с них подоходный налог? Пройдите по схеме.</p>
+  <div class="note ok"><p><b>Главное:</b> сама покупка недвижимости налог не создаёт. Облагается только та часть перевода, которая является доходом, полученным с 2024 года, когда вы были налоговым резидентом.</p></div>
+  <h2>Схема решения</h2>
+  </div>
+  <div class="flow">
+    <div class="fend start" style="max-width:520px">Перевели деньги из-за рубежа на покупку</div>
+    <div class="fdn"></div>
+    <div class="fs"><div class="fq"><span class="n">Шаг 1</span><b>В год перевода вы провели в Таиланде 180 дней и больше?</b><small>Дни считаются суммарно за календарный год. <a href="../residency/">Резидентство</a></small></div><div class="fno"><span class="ar">Нет</span><div class="fend ok">Налога нет<small>вы нерезидент</small></div></div></div>
+    <div class="fdn"><span>Да</span></div>
+    <div class="fs"><div class="fq"><span class="n">Шаг 2</span><b>Деньги получены с 1 января 2024 года, в год, когда вы были резидентом?</b><small>Доход до 2024 года защищён приказом Пор. 162/2566</small></div><div class="fno"><span class="ar">Нет</span><div class="fend ok">Налога нет<small>старые деньги или год нерезидентства</small></div></div></div>
+    <div class="fdn"><span>Да</span></div>
+    <div class="fs"><div class="fq"><span class="n">Шаг 3</span><b>Это доход: зарплата, дивиденды, проценты, аренда, прибыль от продажи?</b><small>Не доход: накопления, возврат капитала, кредит, подарок в пределах лимита, наследство</small></div><div class="fno"><span class="ar">Нет</span><div class="fend ok">Налога нет<small>это капитал, а не доход</small></div></div></div>
+    <div class="fdn"><span>Да</span></div>
+    <div class="fs"><div class="fq"><span class="n">Шаг 4</span><b>Есть освобождение по визе LTR?</b><small>Категории Wealthy Global Citizen, Wealthy Pensioner, Work-from-Thailand Professional. <a href="../visas/">Визы и льготы</a></small></div><div class="fno"><span class="ar">Да</span><div class="fend ok">Налога нет<small>иностранный доход освобождён</small></div></div></div>
+    <div class="fdn"><span>Нет</span></div>
+    <div class="fend tax" style="max-width:520px">Налог по шкале 0–35% только с этой части<small>минус налог, уплаченный за рубежом по соглашению об избежании двойного налогообложения (для России — <a href="../russia/">соглашение 1999 года</a>)</small></div>
+  </div>
+  <div class="prose"><h2>Откуда деньги</h2></div>
+  <div class="split"><div class="g"><h3>✓ Не облагается</h3><ul><li>Накопления, которые были на счёте на 31.12.2023</li><li>Доход, полученный в год, когда вы были нерезидентом</li><li>Возврат капитала: цена покупки проданного имущества</li><li>Кредит или ипотека иностранного банка</li><li>Подарок от родителей, детей, супруга — до 20 млн ฿ в год</li><li>Подарок от других людей по обычаю — до 10 млн ฿ в год</li><li>Наследство</li></ul></div><div class="r"><h3>✕ Облагается, если получено с 2024 года в год резидентства</h3><ul><li>Зарплата и бонусы</li><li>Дивиденды и проценты</li><li>Аренда за рубежом</li><li>Прибыль от продажи квартиры, акций, бизнеса</li><li>Подарки сверх лимита — 5% с превышения</li></ul></div></div>
+  <div class="prose"><h2>Ситуации на схеме</h2></div>
+  <div class="exg">
+    <div class="ex"><h3>Иван: нерезидент</h3><p>Купил кондо за 6 млн ฿ в 2026 году, провёл в Таиланде 120 дней.</p><div class="path"><i class="">120 дней</i><em>→</em><i class="ok">Шаг 1: нет</i></div><div class="rz ok">✓ Налога нет</div></div>
+    <div class="ex"><h3>Мария: старые накопления</h3><p>Живёт на Пхукете с 2023 года, в 2026 году перевела 8 млн ฿ со счёта, где деньги лежали до 2024 года.</p><div class="path"><i class="">200 дней</i><em>→</em><i class="">Шаг 1: да</i><em>→</em><i class="ok">Шаг 2: нет — до 2024</i></div><div class="rz ok">✓ Налога нет</div></div>
+    <div class="ex"><h3>Анна: смешанный перевод</h3><p>Резидент в 2025 и 2026 годах. Перевела 5 млн ฿ в 2026 году.</p><div class="path"><i class="ok">накопления → Шаг 2: нет</i><em>→</em><i class="tx">аренда 2025 → Шаг 3: да</i></div><div class="mbar"><span class="g" style="width:60%">3 млн ฿ накопления</span><span class="r" style="width:40%">2 млн ฿ аренда</span></div><div class="rz tx">✕ Налог 200 000 ฿ с аренды: 2 млн − 30% расходов − 60 000 вычет = 1,34 млн по шкале</div></div>
+    <div class="ex"><h3>Олег: продал квартиру за рубежом</h3><p>Резидент в 2025 и 2026 годах. Продал за 9 млн ฿ (купил за 6 млн), перевёл всё в 2026 году.</p><div class="path"><i class="ok">цена покупки → капитал</i><em>→</em><i class="tx">прибыль → доход</i></div><div class="mbar"><span class="g" style="width:67%">6 млн ฿ капитал</span><span class="r" style="width:33%">3 млн ฿ прибыль</span></div><div class="rz tx">✕ Облагается только прибыль 3 млн ฿, с зачётом иностранного налога</div></div>
+  </div>
+  <div class="prose"><h2>Что подготовить</h2></div>
+  <div class="prep"><div><b>FET-форма</b>банка для переводов от $50 000 или подтверждение банка для меньших сумм</div><div><b>Выписка на 31.12.2023</b>по счёту со старыми накоплениями</div><div><b>Договоры</b>продажи имущества, кредита, дарения</div><div><b>Налог за рубежом</b>подтверждение уплаты</div><div><b>Дни в Таиланде</b>отметки в паспорте за каждый год</div><div><b>Отдельный счёт</b>старые деньги не смешивать с новым доходом</div></div>
+  <div class="prose">
+  <h2>Частые ошибки</h2><ul><li>Цель перевода «на покупку квартиры» не освобождает: важно происхождение денег.</li><li>«Двухлетнее окно» на декабрь 2026 года законом не стало — на него нельзя рассчитывать.</li><li>При рассрочке каждый платёж — отдельный перевод, резидентство проверяется за каждый год.</li><li>Снятие наличных и оплата иностранной картой в Таиланде — тоже ввоз денег.</li></ul>
+  <h2>Если налог есть</h2><p>Нужен налоговый номер (TIN). Доход указывают в декларации ПНД 90 до 31 марта следующего года (онлайн обычно на 8 дней дольше). Посчитать — в <a href="../pitcalc/">калькуляторе налога</a>. Сборы при покупке — в разделе <a href="../buying/">Покупка и сборы</a>.</p>
   <div class="note warn"><p>Это справочная информация, а не налоговая консультация. При крупной покупке и смешанных источниках денег проверьте расчёт у налогового консультанта до перевода.</p></div>
   </div>
 </section>

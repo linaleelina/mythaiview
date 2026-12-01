@@ -270,80 +270,83 @@ footer{border-top:1px solid var(--line);background:var(--card)}
 
 <main>
 
+<style>
+.flow{max-width:780px;margin:1.2rem 0 1.6rem}
+.fs{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:0 14px;align-items:center}
+.fq{background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:12px 16px}
+.fq .n{font-family:var(--display);font-size:.8rem;color:var(--blue);letter-spacing:.02em}
+.fq b{display:block;font-size:1.02rem;line-height:1.35;margin:.15rem 0}
+.fq small{color:var(--muted);font-size:.85rem;line-height:1.4;display:block}
+.fno{display:flex;align-items:center;gap:8px}
+.fno .ar{flex:0 0 auto;font-size:.8rem;font-weight:700;color:var(--ok);white-space:nowrap}
+.fno .ar:after{content:" →"}
+.fend{border-radius:12px;padding:10px 14px;font-weight:600;line-height:1.35;font-size:.95rem}
+.fend small{display:block;font-weight:400;font-size:.82rem;opacity:.9}
+.fend.ok{background:var(--ok-soft);color:var(--ok);border:2px solid var(--ok)}
+.fend.tax{background:var(--warn-soft);color:var(--warn);border:2px solid var(--warn)}
+.fend.start{background:var(--accent-soft);color:var(--ink);border:2px solid var(--accent)}
+.fdn{height:34px;margin-left:30px;border-left:3px solid var(--blue);position:relative}
+.fdn span{position:absolute;left:10px;top:7px;font-size:.8rem;font-weight:700;color:var(--blue)}
+.fdn:after{content:"";position:absolute;left:-8px;bottom:-2px;border:6.5px solid transparent;border-top:9px solid var(--blue)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:780px;margin:1rem 0}
+.split>div{border-radius:12px;padding:12px 16px;border:2px solid}
+.split .g{border-color:var(--ok);background:var(--ok-soft)}
+.split .r{border-color:var(--warn);background:var(--warn-soft)}
+.split h3{margin:0 0 .4rem;font-size:1rem}
+.split .g h3{color:var(--ok)} .split .r h3{color:var(--warn)}
+.split ul{margin:0;padding-left:1.1rem}.split li{margin:.2rem 0;font-size:.95rem}
+.exg{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:780px;margin:1rem 0}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.ex h3{margin:0 0 .3rem;font-size:1rem}
+.ex p{margin:.2rem 0 .6rem;font-size:.92rem;color:var(--muted)}
+.path{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:.4rem 0}
+.path i{font-style:normal;font-size:.82rem;padding:3px 9px;border-radius:999px;background:var(--blue-soft);color:var(--blue);font-weight:600}
+.path i.ok{background:var(--ok-soft);color:var(--ok)} .path i.tx{background:var(--warn-soft);color:var(--warn)}
+.path em{font-style:normal;color:var(--muted);font-size:.8rem}
+.mbar{display:flex;height:30px;border-radius:8px;overflow:hidden;margin:.5rem 0 .3rem;font-size:.78rem;font-weight:700}
+.mbar span{display:flex;align-items:center;justify-content:center;color:#fff;white-space:nowrap;padding:0 6px}
+.mbar .g{background:#2e8a52}.mbar .r{background:#b84a3e}
+.rz{font-weight:700;font-size:.95rem}.rz.ok{color:var(--ok)}.rz.tx{color:var(--warn)}
+.prep{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:780px;margin:1rem 0}
+.prep div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.88rem;line-height:1.4}
+.prep b{display:block;font-size:.92rem;margin-bottom:.15rem}
+@media (max-width:700px){.fs{grid-template-columns:1fr}.fno{margin:8px 0 0 30px}.split,.exg{grid-template-columns:1fr}.prep{grid-template-columns:1fr 1fr}}
+</style>
 <section class="view active" id="v-remit">
   <div class="prose">
   <span class="stamp">核查日期：2026年12月2日</span>
   <h1>案例：您把钱汇入泰国用于购房</h1>
-  <p class="lead">这笔钱需要缴税吗？我们分步解答。</p>
-
-  <div class="note blue"><div class="note-title">情况</div>
-    <p>您在泰国购买公寓或别墅，从境外汇入购房款：来自您自己的账户、出售资产所得、贷款或亲属。银行出具汇款证明，土地厅登记您的产权。</p></div>
-
-  <h2>问题</h2>
-  <p>您是否需要就汇入的金额在泰国缴纳个人所得税？</p>
-
-  <h2>简短回答</h2>
-  <div class="note ok"><p><b>购房本身不会产生税款。</b>只有汇款中属于<b>2024年1月1日及以后取得的收入</b>的部分才可能需要缴税，而且前提是您在取得收入的年度和汇款的年度都是泰国<b>税务居民</b>（一年在泰国停留180天或以上）。2024年以前的积蓄、本金返还、贷款以及限额内的赠与都不征税。资金来源需要由您自己证明。</p></div>
-
-  <h2>分步解答</h2>
-  <h3>第1步：汇款当年您是税务居民吗？</h3>
-  <p>计算汇款所在公历年度您在泰国的天数。不足180天：您是非居民，当年汇入的境外资金不征税，<b>无需缴税</b>。180天或以上：进入第2步。详见<a href="../residency/">税务居民</a>。</p>
-
-  <h3>第2步：这笔钱是何时、以何种身份取得的？</h3>
-  <ul>
-    <li><b>2024年1月1日以前</b>：不征税（税务厅令Por. 162/2566），前提是您能证明。</li>
-    <li><b>在您为非居民的年度取得</b>：无论何时汇入都不征税。</li>
-    <li><b>2024年起、在您为居民的年度取得</b>：进入第3步。</li>
-  </ul>
-
-  <h3>第3步：这是收入还是本金？</h3>
-  <div class="tbl"><table>
-    <thead><tr><th>资金来源</th><th>是否征税</th></tr></thead>
-    <tbody>
-      <tr><td>截至2023年12月31日已在账户中的积蓄</td><td>否</td></tr>
-      <tr><td>2024年起取得的工资、股息、利息、租金</td><td>是，按0–35%累进税率</td></tr>
-      <tr><td>2024年起在境外出售房产、股票或企业</td><td>仅对收益征税。不超过购入价的部分属于本金返还</td></tr>
-      <tr><td>境外银行的贷款或按揭</td><td>否：借款不是收入</td></tr>
-      <tr><td>父母、子女或配偶的赠与</td><td>每年2,000万泰铢以内免税，超出部分5%</td></tr>
-      <tr><td>其他人依习俗或在特定场合的赠与</td><td>每年1,000万泰铢以内免税，超出部分5%</td></tr>
-      <tr><td>继承</td><td>不征个人所得税</td></tr>
-    </tbody>
-  </table></div>
-
-  <h3>第4步：您是否享有优惠？</h3>
-  <ul>
-    <li><b>LTR签证</b>中的富裕全球公民、富裕退休人士和泰国远程工作专业人士类别：境外收入免税（第743号皇家法令）。详见<a href="../visas/">签证与优惠</a>。</li>
-    <li>同一笔收入<b>已在境外缴纳的税款</b>，可依据您所在国家与泰国的避免双重征税协定抵免。</li>
-  </ul>
-
-  <h2>示例</h2>
-  <p><b>1. 非居民。</b>李先生于2026年以600万泰铢购买公寓，当年在泰国停留120天。无需缴税：汇款当年他是非居民。</p>
-  <p><b>2. 旧积蓄。</b>王女士自2023年起住在普吉岛。2026年她从一个2024年以前就存有这笔钱的账户汇入800万泰铢，并保留了2023年12月31日的账户对账单。无需缴税。</p>
-  <p><b>3. 混合汇款。</b>张女士2025年和2026年都是税务居民。2026年她汇入500万泰铢：其中300万是2024年以前的积蓄，200万是2025年收到的境外公寓租金。只有200万需要征税。扣除30%的标准租金费用（60万泰铢）和6万泰铢个人免税额后，余额为134万泰铢。按累进税率计算税款为<b>20万泰铢</b>，再减去在公寓所在国已就该租金缴纳的税款。</p>
-  <p><b>4. 出售境外房产。</b>陈先生2025年和2026年都是税务居民。2025年他以相当于900万泰铢的价格出售了境外一套公寓（当初以600万泰铢购入），2026年将900万泰铢全部汇入用于购买公寓。600万泰铢属于本金返还，不征税。300万泰铢的收益可能属于应税收入，需扣除相关费用并抵免境外税款。</p>
-
-  <h2>需要准备什么</h2>
-  <ul>
-    <li>汇款5万美元及以上时银行出具的<b>FET表</b>，金额较小时为银行确认函。外国人按外国人配额购买公寓时土地厅需要此文件，它同时也是汇款日期和金额的记录。</li>
-    <li>用于汇出旧积蓄的账户截至2023年12月31日的对账单。</li>
-    <li>如汇入的是出售所得，提供境外资产的买卖合同。</li>
-    <li>如有，提供贷款合同、赠与合同及亲属关系证明。</li>
-    <li>境外完税证明。</li>
-    <li>每年在泰国的天数记录：护照出入境章或移民局记录。</li>
-  </ul>
-
-  <h2>常见错误</h2>
-  <ul>
-    <li><b>旧积蓄和新收入放在同一账户。</b>这样很难证明汇出的是积蓄。请把“旧”资金放在单独账户中。</li>
-    <li><b>认为“用于购房”的汇款可以免税。</b>汇款用途无关紧要，关键在于资金来源。</li>
-    <li><b>指望“两年窗口期”。</b>关于在取得当年或次年汇入的收入免税的草案，截至2026年12月尚未成为法律。</li>
-    <li><b>忽视分期付款。</b>购买期房时每一笔付款都是一次单独汇款，每年都要重新判断税务居民身份。</li>
-    <li><b>忽视银行卡。</b>在泰国用境外银行卡取现或消费，也视为把钱带入泰国。</li>
-  </ul>
-
-  <h2>如果需要缴税</h2>
-  <p>您需要泰国纳税人识别号（TIN）。应在次年3月31日前通过PND 90申报表申报该收入（网上申报通常可延后8天）并缴纳税款。税额可用<a href="../pitcalc/">税款计算器</a>计算。购房登记时的规费是另一个话题，见<a href="../buying/">购房与费用</a>。</p>
-
+  <p class="lead">这笔钱需要缴纳个人所得税吗？请按流程图判断。</p>
+  <div class="note ok"><p><b>要点：</b>购房本身不会产生税款。只有汇款中属于2024年起、在您为税务居民期间取得的收入部分才需缴税。</p></div>
+  <h2>判断流程图</h2>
+  </div>
+  <div class="flow">
+    <div class="fend start" style="max-width:520px">从境外汇款用于购房</div>
+    <div class="fdn"></div>
+    <div class="fs"><div class="fq"><span class="n">第1步</span><b>汇款当年您在泰国停留180天或以上吗？</b><small>按公历年度累计天数。<a href="../residency/">税务居民</a></small></div><div class="fno"><span class="ar">否</span><div class="fend ok">无需缴税<small>您是非居民</small></div></div></div>
+    <div class="fdn"><span>是</span></div>
+    <div class="fs"><div class="fq"><span class="n">第2步</span><b>这笔钱是2024年1月1日起、在您为居民的年度取得的吗？</b><small>2024年以前的收入受税务厅令Por. 162/2566保护</small></div><div class="fno"><span class="ar">否</span><div class="fend ok">无需缴税<small>旧资金或非居民年度</small></div></div></div>
+    <div class="fdn"><span>是</span></div>
+    <div class="fs"><div class="fq"><span class="n">第3步</span><b>这是收入吗：工资、股息、利息、租金、出售收益？</b><small>不属于收入：积蓄、本金返还、贷款、限额内赠与、继承</small></div><div class="fno"><span class="ar">否</span><div class="fend ok">无需缴税<small>这是本金，不是收入</small></div></div></div>
+    <div class="fdn"><span>是</span></div>
+    <div class="fs"><div class="fq"><span class="n">第4步</span><b>您是否享有LTR签证免税？</b><small>富裕全球公民、富裕退休人士、泰国远程工作专业人士。<a href="../visas/">签证与优惠</a></small></div><div class="fno"><span class="ar">是</span><div class="fend ok">无需缴税<small>境外收入免税</small></div></div></div>
+    <div class="fdn"><span>否</span></div>
+    <div class="fend tax" style="max-width:520px">仅就这部分按0–35%累进税率缴税<small>减去依据您所在国家与泰国的避免双重征税协定已在境外缴纳的税款</small></div>
+  </div>
+  <div class="prose"><h2>资金来源</h2></div>
+  <div class="split"><div class="g"><h3>✓ 不征税</h3><ul><li>截至2023年12月31日已在账户中的积蓄</li><li>在您为非居民的年度取得的收入</li><li>本金返还：所售资产的购入价</li><li>境外银行的贷款或按揭</li><li>父母、子女、配偶的赠与——每年2,000万泰铢以内</li><li>其他人依习俗的赠与——每年1,000万泰铢以内</li><li>继承</li></ul></div><div class="r"><h3>✕ 2024年起在居民年度取得的，需征税</h3><ul><li>工资和奖金</li><li>股息和利息</li><li>境外房产租金</li><li>出售公寓、股票、企业的收益</li><li>超出限额的赠与——超出部分5%</li></ul></div></div>
+  <div class="prose"><h2>流程图上的案例</h2></div>
+  <div class="exg">
+    <div class="ex"><h3>李先生：非居民</h3><p>2026年以600万泰铢购买公寓，在泰国停留120天。</p><div class="path"><i class="">120天</i><em>→</em><i class="ok">第1步：否</i></div><div class="rz ok">✓ 无需缴税</div></div>
+    <div class="ex"><h3>王女士：旧积蓄</h3><p>自2023年起住在普吉岛，2026年从2024年以前就存有这笔钱的账户汇入800万泰铢。</p><div class="path"><i class="">200天</i><em>→</em><i class="">第1步：是</i><em>→</em><i class="ok">第2步：否——2024年前</i></div><div class="rz ok">✓ 无需缴税</div></div>
+    <div class="ex"><h3>张女士：混合汇款</h3><p>2025年和2026年均为居民。2026年汇入500万泰铢。</p><div class="path"><i class="ok">积蓄 → 第2步：否</i><em>→</em><i class="tx">2025年租金 → 第3步：是</i></div><div class="mbar"><span class="g" style="width:60%">300万积蓄</span><span class="r" style="width:40%">200万租金</span></div><div class="rz tx">✕ 租金税款20万泰铢：200万 − 30%费用 − 6万免税额 = 134万按累进税率计算</div></div>
+    <div class="ex"><h3>陈先生：出售境外公寓</h3><p>2025年和2026年均为居民。以900万泰铢出售（购入价600万），2026年全部汇入。</p><div class="path"><i class="ok">购入价 → 本金</i><em>→</em><i class="tx">收益 → 收入</i></div><div class="mbar"><span class="g" style="width:67%">600万本金</span><span class="r" style="width:33%">300万收益</span></div><div class="rz tx">✕ 仅300万收益征税，并抵免境外税款</div></div>
+  </div>
+  <div class="prose"><h2>需要准备什么</h2></div>
+  <div class="prep"><div><b>FET表</b>汇款5万美元及以上由银行出具，金额较小时为银行确认函</div><div><b>2023年12月31日对账单</b>存放旧积蓄的账户</div><div><b>合同</b>资产出售、贷款、赠与</div><div><b>境外完税证明</b>缴税凭证</div><div><b>在泰天数</b>每年护照出入境章</div><div><b>单独账户</b>旧资金不要与新收入混在一起</div></div>
+  <div class="prose">
+  <h2>常见错误</h2><ul><li>“用于购房”的汇款并不免税：关键在于资金来源。</li><li>“两年窗口期”截至2026年12月尚未成为法律，不能指望。</li><li>分期付款时每笔付款都是单独汇款，每年都要判断居民身份。</li><li>在泰国用境外银行卡取现或消费，也视为带入资金。</li></ul>
+  <h2>如果需要缴税</h2><p>您需要纳税人识别号（TIN）。应在次年3月31日前通过PND 90申报（网上通常可延后8天）。可用<a href="../pitcalc/">税款计算器</a>计算。购房规费见<a href="../buying/">购房与费用</a>。</p>
   <div class="note warn"><p>本页为参考信息，不构成税务建议。如购房金额较大且资金来源混合，请在汇款前请税务顾问核对计算。</p></div>
   </div>
 </section>
