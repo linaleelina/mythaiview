@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>تايلاند بعيوني</title><link href="https://mythaiview.ru/ar/" rel="canonical"/><link href="https://mythaiview.ru/" hreflang="ru" rel="alternate"/><link href="https://mythaiview.ru/hi/" hreflang="hi" rel="alternate"/><link href="https://mythaiview.ru/ar/" hreflang="ar" rel="alternate"/><link href="https://mythaiview.info/en/" hreflang="en" rel="alternate"/><link href="https://mythaiview.info/zh/" hreflang="zh-Hans" rel="alternate"/><link href="https://mythaiview.ru/" hreflang="x-default" rel="alternate"/>
+<meta content="«تايلاند بعيوني» مشروع تعليمي مستقل ودليل مرجعي عن تايلاند. يساعد من يعيشون في البلاد أو يعملون فيها أو يخططون للانتقال إليها أو يفكرون في الاستثمار على فهم القواعد والممارسات المحلية بشكل أفضل. أشرح المواضيع المعقدة بلغة بسيطة، وأذكر قدر الإمكان الوثائق والمصادر الرسمية التي تستند إليها المعلومات." name="description"/>
+<meta content="My Thai View" property="og:site_name"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&amp;family=Unbounded:wght@500;700&amp;family=Noto+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+/* Layout: шапка с разделами, одна колонка текста ~68ch, таблицы и плашки «важно» на полях цвета шафрана */
+:root{--head:#2f56b0;
+  --ink:#16233b;
+  --paper:#f4f6f9;
+  --card:#ffffff;
+  --muted:#5a6478;
+  --line:#d9dee7;
+  --accent:#b9770e;
+  --accent-soft:#fbf1df;
+  --teal:#0f6b6b;
+  --warn:#9c2f2f;
+  --warn-soft:#fbe9e7;
+  --ok:#1f6b3a;
+  --ok-soft:#e5f3ea;
+  --blue:#1f4fa8;
+  --blue-soft:#e8effb;
+  --display:"Unbounded", "Arial Black", system-ui, sans-serif;
+  --body:"Golos Text", "PT Sans", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e7ebf2; --paper:#0f1522; --card:#172033; --muted:#9aa5ba; --line:#2a3550;
+    --accent:#e3a443; --accent-soft:#2e2414; --teal:#4fc1bd;
+    --warn:#f08a80; --warn-soft:#351a1a; --ok:#6fd194; --ok-soft:#14291d; --blue:#7fa8f0; --blue-soft:#16223d; --head:#8fb0ff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#e7ebf2; --paper:#0f1522; --card:#172033; --muted:#9aa5ba; --line:#2a3550;
+  --accent:#e3a443; --accent-soft:#2e2414; --teal:#4fc1bd;
+  --warn:#f08a80; --warn-soft:#351a1a; --ok:#6fd194; --ok-soft:#14291d; --blue:#7fa8f0; --blue-soft:#16223d;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+a{color:var(--teal)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+h1,h2,h3{text-wrap:balance;line-height:1.2}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,4vw,2.5rem);margin:0 0 .6rem}
+h2{font-family:var(--display);font-weight:500;font-size:1.35rem;margin:2.2rem 0 .7rem}
+#v-property h2,#v-property h3,#v-invest h2,#v-invest h3,#v-rights h2,#v-rights h3,#v-buying h2,#v-buying h3,#v-renting h2,#v-renting h3,#v-check h2,#v-check h3,#v-exit h2,#v-exit h3,#v-tokens h2,#v-tokens h3,#v-decide h2,#v-decide h3{color:var(--head)}
+h3{font-size:1.08rem;font-weight:700;margin:1.6rem 0 .4rem}
+p{margin:.5rem 0 .9rem}
+.num{font-variant-numeric:tabular-nums}
+
+header.top{position:sticky;top:0;z-index:5;background:#f1e9da url("/img/pattern.svg") repeat 0 0/420px 240px;border-bottom:3px solid #2f56b0}
+header.top .bar{padding-top:30px;padding-bottom:30px}
+@media (max-width:720px){header.top .bar{padding-top:16px;padding-bottom:16px}}
+.logo{background:rgba(255,252,245,.94);padding:7px 14px 7px 8px;border-radius:12px;box-shadow:0 2px 10px rgba(31,63,143,.18)}
+nav.main{background:rgba(255,252,245,.94);border-radius:12px;padding:4px;box-shadow:0 2px 10px rgba(31,63,143,.18)}
+.lang{margin-right:auto;display:flex;gap:2px;background:rgba(255,252,245,.94);border-radius:12px;padding:4px;box-shadow:0 2px 10px rgba(31,63,143,.18)}
+.lang a{padding:7px 10px;border-radius:7px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.85rem;letter-spacing:.03em}
+.lang a:hover{color:var(--ink)}
+.lang a[aria-current]{background:#2f56b0;color:#fff}
+@media (max-width:720px){.lang{order:2}nav.main{order:3}}
+.bar{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:18px}
+.logo{font-family:var(--display);font-weight:700;font-size:1.02rem;text-decoration:none;color:var(--ink);white-space:nowrap;display:flex;align-items:center;gap:10px}
+.logo .mark{width:28px;height:28px;border-radius:6px;background:#e2572e;color:#fff;display:grid;place-items:center;font-size:.8rem}
+nav.main{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+nav.main a{flex:none;padding:7px 11px;border-radius:7px;text-decoration:none;color:var(--muted);font-weight:500;font-size:.93rem}
+nav.main a:hover{color:var(--ink);background:var(--paper)}
+nav.main a[aria-current="page"]{color:var(--ink);background:var(--accent-soft);box-shadow:inset 0 -2px 0 var(--accent)}
+.subbar{border-top:1px solid var(--line);background:var(--paper)}
+.subbar[hidden]{display:none}
+nav.sub{max-width:1080px;margin:0 auto;padding:6px 20px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin}
+nav.sub a{flex:none;padding:5px 10px;border-radius:6px;text-decoration:none;color:var(--muted);font-size:.88rem}
+nav.sub a:hover{color:var(--ink)}
+nav.sub a[aria-current="page"]{color:var(--ink);font-weight:600}
+#subbar nav.sub a,#subbar-prop nav.sub a,#subbar-banks nav.sub a,#subbar-analytics nav.sub a{text-align:center;line-height:1.25;display:flex;align-items:center}
+
+main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+.view{display:none}
+.view.active{display:block}
+.prose{max-width:70ch}
+.lead{font-size:1.14rem;color:var(--muted)}
+.stamp{display:inline-block;font-size:.82rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:.9rem;background:var(--card)}
+
+.primer{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:10px;padding:18px 22px 6px;margin:0 0 2rem}
+.primer-title{font-family:var(--display);font-weight:500;font-size:1.25rem;line-height:1.3;color:var(--teal);text-wrap:balance}
+.primer-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 32px}
+.primer h3{margin-top:1rem}
+.primer li{font-size:.95rem}
+@media (max-width:720px){.primer-grid{grid-template-columns:1fr}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:1.4rem 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tile .v{font-family:var(--display);font-size:1.5rem;font-weight:700}
+.tile .k{color:var(--muted);font-size:.9rem;line-height:1.35}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:1rem 0 1.6rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:4px;transition:border-color .15s}
+.card:hover{border-color:var(--accent)}
+.card-st{position:relative}.card-st .st-main{color:inherit;text-decoration:none}.card-st .st-main::after{content:"";position:absolute;inset:0;border-radius:10px}.card-st .st-sub{position:relative;z-index:1;color:var(--head);font-weight:600}
+.card b{font-size:1.04rem}
+.card span{color:var(--muted);font-size:.93rem;line-height:1.45}
+
+.note{border-right:4px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:1rem 0;max-width:70ch}
+.note.warn{border-color:var(--warn);background:var(--warn-soft)}
+.note.ok{border-color:var(--ok);background:var(--ok-soft)}
+.note.blue{border-color:var(--blue);background:var(--blue-soft)}
+.note.blue .note-title{color:var(--blue);font-family:var(--display);font-weight:500;font-size:1.15rem;line-height:1.3;margin-bottom:.5rem}
+.note p{margin:.3rem 0}
+.who{display:inline-block;margin-top:4px;font-size:.84rem;color:var(--muted)}
+.pill{display:inline-block;font-size:.78rem;font-weight:600;padding:1px 9px;border-radius:999px;vertical-align:2px}
+.pill.law{background:var(--ok-soft);color:var(--ok)}
+.pill.draft{background:var(--warn-soft);color:var(--warn)}
+.pill.temp{background:var(--accent-soft);color:var(--accent)}
+
+.tbl{overflow-x:auto;margin:.8rem 0 1.2rem;max-width:860px}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;font-size:.95rem}
+th,td{text-align:start;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:.86rem;background:var(--paper)}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+ul,ol{padding-right:1.3rem;margin:.4rem 0 1rem}
+li{margin:.25rem 0}
+
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:1rem 0 1.5rem;max-width:900px}
+.calc .f{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.calc label{font-size:.9rem;font-weight:600}
+.calc .hint{font-size:.82rem;color:var(--muted)}
+.calc input,.calc select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+.calc .chk{flex-direction:row;align-items:center;gap:8px}
+.res{background:var(--paper);border-radius:10px;padding:16px}
+.mr-head{display:grid;grid-template-columns:1fr 48px 1fr;gap:0;max-width:980px;margin:1rem 0 .3rem;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.mr{display:grid;grid-template-columns:1fr 48px 1fr;align-items:center;max-width:980px;margin:10px 0}
+.mr-m{background:var(--warn-soft);border:1px solid var(--line);border-right:4px solid var(--warn);border-radius:10px;padding:12px 14px;font-size:.95rem}
+.mr-m+.mr-m{margin-top:8px}
+.mr-m b{color:var(--warn)}
+.mr-arrow{display:flex;justify-content:center}
+.mr-arrow svg{width:40px;height:20px}
+.mr .rule-box{margin:0}
+@media (max-width:720px){.mr,.mr-head{grid-template-columns:1fr}.mr-head span:nth-child(2),.mr-head span:nth-child(3){display:none}.mr-arrow svg{transform:rotate(90deg);margin:4px 0}}
+.pc-row{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 16px;margin:12px 0;display:grid;grid-template-columns:44px 1fr;gap:12px;max-width:960px}
+.pc-n{width:36px;height:36px;border-radius:50%;background:var(--head);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:1.05rem}
+.pc-t{font-weight:700;margin-bottom:6px}
+.pc-chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 8px}
+.pc-s{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:.88rem}
+.pc-s.th{background:var(--blue-soft,#e8eefb);border-color:var(--head);color:var(--head)}
+.pc-a{color:var(--muted);font-size:.9rem}
+.pc-f{font-size:.82rem;color:var(--muted)}
+.pc-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+.pc-b{font-size:.8rem;font-weight:600;border-radius:999px;padding:3px 10px}
+.pc-b.ok{background:var(--ok-soft);color:var(--ok)}.pc-b.no{background:var(--warn-soft);color:var(--warn)}.pc-b.mid{background:var(--accent-soft);color:#8a5a00}
+.pc-cost{font-size:.85rem;letter-spacing:2px}
+.pc-note{font-size:.9rem;margin-top:6px}
+.fx{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Georgia,serif;font-size:1.15rem;text-align:center;margin:1rem 0;padding:.8rem;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow-x:auto;white-space:nowrap}
+.fx i{font-style:italic}.fx .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em}.fx .fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}
+#asi-chart{width:100%;height:auto;max-width:900px;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+#v-analytics h2,#v-asi h2{color:var(--head)}
+.res .big{font-family:var(--display);font-size:1.9rem;font-weight:700}
+.res .row{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+.res .row:last-child{border-bottom:0}
+.res .row span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars{display:flex;flex-direction:column;gap:5px;margin-top:12px}
+.bars div{display:grid;grid-template-columns:62px 1fr 92px;gap:8px;align-items:center;font-size:.82rem}
+.bars i{display:block;height:10px;border-radius:3px;background:var(--accent);min-width:1px}
+.bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+
+dl.gl{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:6px 18px;max-width:860px}
+dl.gl dt{font-weight:600}
+dl.gl dd{margin:0;color:var(--muted)}
+
+footer{border-top:1px solid var(--line);background:var(--card)}
+.foot{max-width:1080px;margin:0 auto;padding:24px 20px;font-size:.9rem;color:var(--muted)}
+.foot>div{max-width:80ch}
+.foot .src{margin-top:10px;font-size:.84rem;line-height:1.5}
+.foot b{color:var(--ink)}
+
+@media (max-width:720px){
+  .calc{grid-template-columns:1fr}
+  dl.gl{grid-template-columns:1fr}
+  dl.gl dd{margin-bottom:8px}
+  .bar{flex-wrap:wrap;gap:8px}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+.rule-box{background:rgba(255,252,245,.94);border-radius:12px;box-shadow:0 2px 10px rgba(31,63,143,.18);padding:14px 18px;margin:1.2rem 0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .rule-box{background:var(--card)}}
+.view-box{background:rgba(255,252,245,.94);border-right:5px solid var(--head);border-radius:12px;box-shadow:0 2px 10px rgba(31,63,143,.18);padding:14px 18px 10px;margin:1.2rem 0}
+.view-box p{margin:0}
+.view-box .sig{text-align:right;font-style:italic;color:var(--head);margin-top:.4rem}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .view-box{background:var(--card)}}
+[id]{scroll-margin-top:120px}
+.motto{font-family:var(--display);font-size:1.25rem;font-weight:600;color:var(--head);margin:-.2rem 0 .9rem;letter-spacing:.01em}
+</style>
+<script async="" data-goatcounter="https://linalee.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+
+
+
+<style>html[lang=ar] body,html[lang=ar] input,html[lang=ar] button,html[lang=ar] textarea{font-family:"Noto Sans Arabic","Golos Text",system-ui,sans-serif;line-height:1.7}html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3,html[lang=ar] .brand{font-family:"Noto Sans Arabic",sans-serif;font-weight:700;letter-spacing:0}</style></head>
+<body>
+<header class="top">
+<div class="bar">
+<a class="logo" href="./"><span class="mark">T</span>تايلاند بعيوني</a>
+<nav aria-label="Sections" class="main"><a aria-current="page" href="./">الرئيسية</a> <a data-group="taxes" href="taxes/">الضرائب</a> <a data-group="property" href="property/">العقارات</a> <a data-group="banks" href="https://mythaiview.info/en/banks/">المال</a> <a href="https://mythaiview.info/en/tourism/">السياحة</a></nav>
+<nav aria-label="Language" class="lang"><a href="https://mythaiview.info/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a><a href="../" hreflang="ru" lang="ru">RU</a><a href="../hi/" hreflang="hi" lang="hi">हिन्दी</a><a aria-current="true" href="./" hreflang="ar" lang="ar">العربية</a></nav>
+</div>
+<div class="subbar" hidden="" id="subbar">
+<nav aria-label="Taxes" class="sub"><a href="taxes/">نظرة عامة</a> <a href="residency/">الإقامة الضريبية</a> <a href="pit/">ضريبة<br/>الدخل</a> <a href="https://mythaiview.info/en/pitcalc/">حاسبة<br/>الضريبة</a> <a href="remit/">حالة: تحويل<br/>الأموال</a> <a href="visas/">التأشيرات<br/>والمزايا</a> <a href="https://mythaiview.info/en/business/">الأعمال</a> <a href="https://mythaiview.info/en/tfrs/">معايير<br/>التقارير</a> <a href="https://mythaiview.info/en/calendar/">التقويم</a> <a href="https://mythaiview.info/en/glossary/">المصطلحات</a> <a href="https://mythaiview.info/en/docs/">الوثائق</a></nav>
+</div>
+<div class="subbar" hidden="" id="subbar-prop">
+<nav aria-label="Property" class="sub"><a href="property/">نظرة عامة</a> <a href="https://mythaiview.info/en/invest/">الاستثمار<br/>في بوكيت</a> <a href="https://mythaiview.info/en/decide/">كيف تتخذ<br/>القرار</a> <a href="https://mythaiview.info/en/check/">فحص<br/>المطوّر</a> <a href="https://mythaiview.info/en/rights/">حقوق الملكية<br/>وأشكالها</a> <a href="buying/">الشراء<br/>والرسوم</a> <a href="https://mythaiview.info/en/renting/">التأجير<br/></a> <a href="https://mythaiview.info/en/exit/">البيع<br/>والخروج</a> <a href="https://mythaiview.info/en/tokens/">الرموز<br/>العقارية</a> <a href="https://mythaiview.info/en/score/">نموذج<br/>التقييم</a></nav>
+</div>
+<div class="subbar" hidden="" id="subbar-banks">
+<nav aria-label="Money" class="sub"><a href="https://mythaiview.info/en/banks/">نظرة عامة</a> <a href="https://mythaiview.info/en/moneyflow/">التدفق الدائري<br/>للأموال</a> <a href="https://mythaiview.info/en/bot/">بنك<br/>تايلاند</a> <a href="https://mythaiview.info/en/banksystem/">النظام<br/>المصرفي</a> <a href="https://mythaiview.info/en/bangkokbank/">بنك<br/>بانكوك</a> <a href="https://mythaiview.info/en/payments/">نظام<br/>المدفوعات</a> <a href="https://mythaiview.info/en/propertypay/">مدفوعات<br/>العقارات</a> <a href="https://mythaiview.info/en/emoney/">النقود<br/>الإلكترونية</a> <a href="https://mythaiview.info/en/crypto/">منصات<br/>العملات المشفرة</a> <a href="https://mythaiview.info/en/amlo/">AMLO</a></nav>
+</div>
+<div class="subbar" hidden="" id="subbar-analytics">
+<nav aria-label="Analytics" class="sub"><a href="https://mythaiview.info/en/analytics/">نظرة عامة</a> <a href="https://mythaiview.info/en/consumption/">الاستهلاك</a> <a href="https://mythaiview.info/en/focus/">استعادة<br/>الانتباه</a> <a href="https://mythaiview.info/en/future/">اقتصاد<br/>المستقبل</a> <a href="https://mythaiview.info/en/asi/">مرشّح<br/>ASI</a></nav>
+</div>
+</header>
+<main>
+<section class="view active" id="v-home">
+<h1>تايلاند بعيوني</h1>
+<p class="motto">الجوهر قبل الشكل</p>
+<p class="lead prose">«تايلاند بعيوني» مشروع تعليمي مستقل ودليل مرجعي عن تايلاند. يساعد من يعيشون في البلاد أو يعملون فيها أو يخططون للانتقال إليها أو يفكرون في الاستثمار على فهم القواعد والممارسات المحلية بشكل أفضل. أشرح المواضيع المعقدة بلغة بسيطة، وأذكر قدر الإمكان الوثائق والمصادر الرسمية التي تستند إليها المعلومات.</p>
+<div class="cards">
+<a class="card" href="taxes/" style="background:#f1e2cb;border-color:#f1e2cb"><b>الضرائب</b><span>الإقامة الضريبية، ضريبة الدخل الشخصي، الأعمال، التأشيرات ذات المزايا الضريبية، التقويم والمصطلحات</span></a>
+<div class="card card-st" style="background:#cdeee8;border-color:#cdeee8"><a class="st-main" href="property/"><b>العقارات</b></a><span>الاستثمار في بوكيت، حقوق الملكية وأشكالها، الضرائب والرسوم عند الشراء، التأجير</span><a class="st-sub" href="https://mythaiview.info/en/score/" style="display:inline-block;margin-top:10px;background:#b8e994;color:var(--ink);font-weight:700;padding:6px 12px;border-radius:8px;text-decoration:none;font-size:1rem">نموذج تقييم العقارات ←</a><a class="st-sub" href="https://mythaiview.info/en/score/#ai-prompt" style="display:block;margin-top:8px;font-size:.92rem">موجّه للذكاء الاصطناعي — يحسب التقييم بدلاً منك ←</a></div>
+<a class="card" href="https://mythaiview.info/en/banks/" style="background:#fbefb3;border-color:#fbefb3"><b>المال</b><span>التدفق الدائري للأموال، بنك تايلاند، البنوك، PromptPay، النقود الإلكترونية، منصات العملات المشفرة، AMLO</span></a>
+<a class="card" href="https://mythaiview.info/en/tourism/" style="background:#d3defa;border-color:#d3defa"><b>السياحة</b><span>تايلاند بعيداً عن المسارات السياحية</span></a>
+<a class="card" href="https://mythaiview.info/en/yield/" style="background:#e6dcf5;border-color:#e6dcf5"><b>حاسبة الدخول (شراء أصل)</b><span>فترة الاسترداد وعائد الصفقة: التقدير مقابل الإعلان</span></a>
+<a class="card" href="https://mythaiview.info/en/pitcalc/" style="background:#d6edc9;border-color:#d6edc9"><b>حاسبة الضريبة</b><span>ضريبة الدخل الشخصي للسنة وفق جدول 2026</span></a>
+<a class="card" href="https://mythaiview.info/en/exit/" style="background:#d4ecf8;border-color:#d4ecf8"><b>حاسبة الخروج (بيع أصل)</b><span>ضرائب البائع ورسومه عند إعادة البيع</span></a>
+<a class="card" href="https://mythaiview.info/en/buyrent/" style="background:#fbd9b8;border-color:#fbd9b8"><b>حاسبة البدائل: الشراء أم الإيجار</b><span>شقة أو سيارة: أيهما أرخص خلال الفترة التي تختارها</span></a>
+</div>
+<div class="prose">
+<h2 id="author" style="color:var(--head)">عن الكاتبة</h2>
+<div class="view-box"><p>أدرس تايلاند وأعيش في بوكيت. مهمتي أن أكون دليلاً في عالم المعلومات: أن أجد ما يهم، وأكشف ما يبقى خلف الكواليس، وأشارك المعرفة والخبرة العملية مجاناً.</p><p>لا يهمني ما يحدث فحسب، بل أيضاً لماذا يحدث، ومن يقف وراء هذه العمليات، ومصالح من تعكس، وإلى أي نتائج تؤدي.</p><p class="sig">— لينا لي</p></div>
+<p><a href="https://mythaiview.info/en/contact/" style="display:inline-block;font-weight:600;padding:9px 18px;border-radius:8px;background:#2e9e4f;color:#fff;text-decoration:none">راسلني ←</a></p>
+</div>
+</section>
+</main>
+<footer>
+<div class="foot">
+<div><b>تايلاند بعيوني</b> دليل مرجعي مجاني باللغات الروسية والعربية والهندية والصينية. إعداد: لينا لي.<br/> تستند المواد إلى مصادر رسمية مفتوحة، والترجمات من إعداد المؤلفة. المعلومات للاسترشاد فقط، وليست استشارة ضريبية أو قانونية، ولا تُعد تقديماً لخدمات. المصدر الأساسي: إدارة الإيرادات في تايلاند، <a href="https://www.rd.go.th/english/">rd.go.th</a>.</div>
+<div class="src"><b>مصادر رسمية للتحقق:</b> <a href="https://www.rd.go.th/english/">إدارة الإيرادات</a>، <a href="https://www.ratchakitcha.soc.go.th/">الجريدة الملكية (النشر الرسمي للقوانين)</a>، <a href="https://www.krisdika.go.th/">مجلس الدولة (نصوص القوانين)</a>، <a href="https://www.dol.go.th/">إدارة الأراضي</a>، <a href="https://www.bot.or.th/">بنك تايلاند</a>، <a href="https://www.dpa.or.th/">وكالة حماية الودائع</a>، <a href="https://www.sec.or.th/EN/">هيئة الأوراق المالية والبورصة (SEC)</a>، <a href="https://www.amlo.go.th/">مكتب مكافحة غسل الأموال (AMLO)</a>، <a href="https://www.tfac.or.th/">اتحاد مهن المحاسبة (TFAC)</a>، <a href="https://www.ifrs.org/use-around-the-world/use-of-ifrs-standards-by-jurisdiction/view-jurisdiction/thailand/">مؤسسة IFRS — ملف تايلاند</a>، <a href="https://www.sso.go.th/">مكتب الضمان الاجتماعي</a>، <a href="https://www.labour.go.th/">إدارة حماية العمل والرعاية</a>، <a href="https://www.excise.go.th/">إدارة الضرائب الانتقائية</a>، <a href="https://www.customs.go.th/">إدارة الجمارك</a>، <a href="https://www.boi.go.th/">مجلس الاستثمار (BOI)</a>، <a href="https://www.dmf.go.th/">إدارة الوقود المعدني</a>، <a href="https://www.reic.or.th/">REIC — مركز المعلومات العقارية التابع لبنك الإسكان الحكومي</a>.</div>
+</div>
+</footer>
+</body>
+</html>
