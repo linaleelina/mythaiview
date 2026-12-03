@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Инвестиционные трасты недвижимости (REIT) в Таиланде: доход, налоги и риски — Таиланд моими глазами</title>
+<meta name="description" content="Как в Таиланде устроены инвестиционные трасты недвижимости (REIT): как купить долю в торговых центрах, складах и отелях через биржу, сколько они приносят, какие налоги и риски.">
+<meta property="og:site_name" content="Таиланд моими глазами">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: шапка с разделами, одна колонка текста ~68ch, таблицы и плашки «важно» на полях цвета шафрана */
+:root{--head:#2f56b0;
+  --ink:#16233b;
+  --paper:#f4f6f9;
+  --card:#ffffff;
+  --muted:#5a6478;
+  --line:#d9dee7;
+  --accent:#b9770e;
+  --accent-soft:#fbf1df;
+  --teal:#0f6b6b;
+  --warn:#9c2f2f;
+  --warn-soft:#fbe9e7;
+  --ok:#1f6b3a;
+  --ok-soft:#e5f3ea;
+  --blue:#1f4fa8;
+  --blue-soft:#e8effb;
+  --display:"Unbounded", "Arial Black", system-ui, sans-serif;
+  --body:"Golos Text", "PT Sans", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#e7ebf2; --paper:#0f1522; --card:#172033; --muted:#9aa5ba; --line:#2a3550;
+    --accent:#e3a443; --accent-soft:#2e2414; --teal:#4fc1bd;
+    --warn:#f08a80; --warn-soft:#351a1a; --ok:#6fd194; --ok-soft:#14291d; --blue:#7fa8f0; --blue-soft:#16223d; --head:#8fb0ff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#e7ebf2; --paper:#0f1522; --card:#172033; --muted:#9aa5ba; --line:#2a3550;
+  --accent:#e3a443; --accent-soft:#2e2414; --teal:#4fc1bd;
+  --warn:#f08a80; --warn-soft:#351a1a; --ok:#6fd194; --ok-soft:#14291d; --blue:#7fa8f0; --blue-soft:#16223d;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+a{color:var(--teal)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+h1,h2,h3{text-wrap:balance;line-height:1.2}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,4vw,2.5rem);margin:0 0 .6rem}
+h2{font-family:var(--display);font-weight:500;font-size:1.35rem;margin:2.2rem 0 .7rem}
+#v-property h2,#v-property h3,#v-invest h2,#v-invest h3,#v-rights h2,#v-rights h3,#v-buying h2,#v-buying h3,#v-renting h2,#v-renting h3,#v-check h2,#v-check h3,#v-exit h2,#v-exit h3,#v-tokens h2,#v-tokens h3,#v-reit h2,#v-reit h3,#v-decide h2,#v-decide h3{color:var(--head)}
+h3{font-size:1.08rem;font-weight:700;margin:1.6rem 0 .4rem}
+p{margin:.5rem 0 .9rem}
+.num{font-variant-numeric:tabular-nums}
+
+header.top{position:sticky;top:0;z-index:5;background:#f1e9da url("../img/pattern.svg") repeat 0 0/420px 240px;border-bottom:3px solid #2f56b0}
+header.top .bar{padding-top:30px;padding-bottom:30px}
+@media (max-width:720px){header.top .bar{padding-top:16px;padding-bottom:16px}}
+.logo{background:rgba(255,252,245,.94);padding:7px 14px 7px 8px;border-radius:12px;box-shadow:0 2px 10px rgba(31,63,143,.18)}
+nav.main{background:rgba(255,252,245,.94);border-radius:12px;padding:4px;box-shadow:0 2px 10px rgba(31,63,143,.18)}
+.lang{margin-left:auto;display:flex;gap:2px;background:rgba(255,252,245,.94);border-radius:12px;padding:4px;box-shadow:0 2px 10px rgba(31,63,143,.18)}
+.lang a{padding:7px 10px;border-radius:7px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.85rem;letter-spacing:.03em}
+.lang a:hover{color:var(--ink)}
+.lang a[aria-current]{background:#2f56b0;color:#fff}
+@media (max-width:720px){.lang{order:2}nav.main{order:3}}
+.bar{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:18px}
+.logo{font-family:var(--display);font-weight:700;font-size:1.02rem;text-decoration:none;color:var(--ink);white-space:nowrap;display:flex;align-items:center;gap:10px}
+.logo .mark{width:28px;height:28px;border-radius:6px;background:#e2572e;color:#fff;display:grid;place-items:center;font-size:.8rem}
+nav.main{display:flex;gap:4px;overflow-x:auto;scrollbar-width:thin}
+nav.main a{flex:none;padding:7px 11px;border-radius:7px;text-decoration:none;color:var(--muted);font-weight:500;font-size:.93rem}
+nav.main a:hover{color:var(--ink);background:var(--paper)}
+nav.main a[aria-current="page"]{color:var(--ink);background:var(--accent-soft);box-shadow:inset 0 -2px 0 var(--accent)}
+.subbar{border-top:1px solid var(--line);background:var(--paper)}
+.subbar[hidden]{display:none}
+nav.sub{max-width:1080px;margin:0 auto;padding:6px 20px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin}
+nav.sub a{flex:none;padding:5px 10px;border-radius:6px;text-decoration:none;color:var(--muted);font-size:.88rem}
+nav.sub a:hover{color:var(--ink)}
+nav.sub a[aria-current="page"]{color:var(--ink);font-weight:600}
+#subbar nav.sub a,#subbar-prop nav.sub a,#subbar-banks nav.sub a,#subbar-analytics nav.sub a{text-align:center;line-height:1.25;display:flex;align-items:center}
+
+main{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+.view{display:none}
+.view.active{display:block}
+.prose{max-width:70ch}
+.lead{font-size:1.14rem;color:var(--muted)}
+.stamp{display:inline-block;font-size:.82rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-bottom:.9rem;background:var(--card)}
+
+.primer{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:10px;padding:18px 22px 6px;margin:0 0 2rem}
+.primer-title{font-family:var(--display);font-weight:500;font-size:1.25rem;line-height:1.3;color:var(--teal);text-wrap:balance}
+.primer-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 32px}
+.primer h3{margin-top:1rem}
+.primer li{font-size:.95rem}
+@media (max-width:720px){.primer-grid{grid-template-columns:1fr}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:1.4rem 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.tile .v{font-family:var(--display);font-size:1.5rem;font-weight:700}
+.tile .k{color:var(--muted);font-size:.9rem;line-height:1.35}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:1rem 0 1.6rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:4px;transition:border-color .15s}
+.card:hover{border-color:var(--accent)}
+.card-st{position:relative}.card-st .st-main{color:inherit;text-decoration:none}.card-st .st-main::after{content:"";position:absolute;inset:0;border-radius:10px}.card-st .st-sub{position:relative;z-index:1;color:var(--head);font-weight:600}
+.card b{font-size:1.04rem}
+.card span{color:var(--muted);font-size:.93rem;line-height:1.45}
+
+.note{border-left:4px solid var(--accent);background:var(--accent-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:1rem 0;max-width:70ch}
+.note.warn{border-color:var(--warn);background:var(--warn-soft)}
+.note.ok{border-color:var(--ok);background:var(--ok-soft)}
+.note.blue{border-color:var(--blue);background:var(--blue-soft)}
+.note.blue .note-title{color:var(--blue);font-family:var(--display);font-weight:500;font-size:1.15rem;line-height:1.3;margin-bottom:.5rem}
+.note p{margin:.3rem 0}
+.who{display:inline-block;margin-top:4px;font-size:.84rem;color:var(--muted)}
+.pill{display:inline-block;font-size:.78rem;font-weight:600;padding:1px 9px;border-radius:999px;vertical-align:2px}
+.pill.law{background:var(--ok-soft);color:var(--ok)}
+.pill.draft{background:var(--warn-soft);color:var(--warn)}
+.pill.temp{background:var(--accent-soft);color:var(--accent)}
+
+.tbl{overflow-x:auto;margin:.8rem 0 1.2rem;max-width:860px}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;font-size:.95rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:.86rem;background:var(--paper)}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+ul,ol{padding-left:1.3rem;margin:.4rem 0 1rem}
+li{margin:.25rem 0}
+
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:1rem 0 1.5rem;max-width:900px}
+.calc .f{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.calc label{font-size:.9rem;font-weight:600}
+.calc .hint{font-size:.82rem;color:var(--muted)}
+.calc input,.calc select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+.calc .chk{flex-direction:row;align-items:center;gap:8px}
+.res{background:var(--paper);border-radius:10px;padding:16px}
+.mr-head{display:grid;grid-template-columns:1fr 48px 1fr;gap:0;max-width:980px;margin:1rem 0 .3rem;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.mr{display:grid;grid-template-columns:1fr 48px 1fr;align-items:center;max-width:980px;margin:10px 0}
+.mr-m{background:var(--warn-soft);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:10px;padding:12px 14px;font-size:.95rem}
+.mr-m+.mr-m{margin-top:8px}
+.mr-m b{color:var(--warn)}
+.mr-arrow{display:flex;justify-content:center}
+.mr-arrow svg{width:40px;height:20px}
+.mr .rule-box{margin:0}
+@media (max-width:720px){.mr,.mr-head{grid-template-columns:1fr}.mr-head span:nth-child(2),.mr-head span:nth-child(3){display:none}.mr-arrow svg{transform:rotate(90deg);margin:4px 0}}
+.pc-row{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 16px;margin:12px 0;display:grid;grid-template-columns:44px 1fr;gap:12px;max-width:960px}
+.pc-n{width:36px;height:36px;border-radius:50%;background:var(--head);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:1.05rem}
+.pc-t{font-weight:700;margin-bottom:6px}
+.pc-chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 0 8px}
+.pc-s{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:.88rem}
+.pc-s.th{background:var(--blue-soft,#e8eefb);border-color:var(--head);color:var(--head)}
+.pc-a{color:var(--muted);font-size:.9rem}
+.pc-f{font-size:.82rem;color:var(--muted)}
+.pc-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+.pc-b{font-size:.8rem;font-weight:600;border-radius:999px;padding:3px 10px}
+.pc-b.ok{background:var(--ok-soft);color:var(--ok)}.pc-b.no{background:var(--warn-soft);color:var(--warn)}.pc-b.mid{background:var(--accent-soft);color:#8a5a00}
+.pc-cost{font-size:.85rem;letter-spacing:2px}
+.pc-note{font-size:.9rem;margin-top:6px}
+.fx{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Georgia,serif;font-size:1.15rem;text-align:center;margin:1rem 0;padding:.8rem;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow-x:auto;white-space:nowrap}
+.fx i{font-style:italic}.fx .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em}.fx .fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}
+#asi-chart{width:100%;height:auto;max-width:900px;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+#v-analytics h2,#v-asi h2{color:var(--head)}
+.res .big{font-family:var(--display);font-size:1.9rem;font-weight:700}
+.res .row{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+.res .row:last-child{border-bottom:0}
+.res .row span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars{display:flex;flex-direction:column;gap:5px;margin-top:12px}
+.bars div{display:grid;grid-template-columns:62px 1fr 92px;gap:8px;align-items:center;font-size:.82rem}
+.bars i{display:block;height:10px;border-radius:3px;background:var(--accent);min-width:1px}
+.bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+
+dl.gl{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:6px 18px;max-width:860px}
+dl.gl dt{font-weight:600}
+dl.gl dd{margin:0;color:var(--muted)}
+
+footer{border-top:1px solid var(--line);background:var(--card)}
+.foot{max-width:1080px;margin:0 auto;padding:24px 20px;font-size:.9rem;color:var(--muted)}
+.foot>div{max-width:80ch}
+.foot .src{margin-top:10px;font-size:.84rem;line-height:1.5}
+.foot b{color:var(--ink)}
+
+@media (max-width:720px){
+  .calc{grid-template-columns:1fr}
+  dl.gl{grid-template-columns:1fr}
+  dl.gl dd{margin-bottom:8px}
+  .bar{flex-wrap:wrap;gap:8px}
+}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+.rule-box{background:rgba(255,252,245,.94);border-radius:12px;box-shadow:0 2px 10px rgba(31,63,143,.18);padding:14px 18px;margin:1.2rem 0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .rule-box{background:var(--card)}}
+.view-box{background:rgba(255,252,245,.94);border-left:5px solid var(--head);border-radius:12px;box-shadow:0 2px 10px rgba(31,63,143,.18);padding:14px 18px 10px;margin:1.2rem 0}
+.view-box p{margin:0}
+.view-box .sig{text-align:right;font-style:italic;color:var(--head);margin-top:.4rem}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .view-box{background:var(--card)}}
+[id]{scroll-margin-top:120px}
+.motto{font-family:var(--display);font-size:1.25rem;font-weight:600;color:var(--head);margin:-.2rem 0 .9rem;letter-spacing:.01em}
+</style>
+<script data-goatcounter="https://linalee.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="alternate" hreflang="ru" href="https://mythaiview.ru/reit/">
+<link rel="alternate" hreflang="en" href="https://mythaiview.info/en/reit/">
+<link rel="alternate" hreflang="x-default" href="https://mythaiview.ru/reit/">
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="logo" href="../"><span class="mark">Т</span>Таиланд моими глазами</a>
+    <nav class="main" aria-label="Разделы">
+      <a href="../">Главная</a>
+      <a href="../taxes/" data-group="taxes">Налоги</a>
+      <a aria-current="page" href="../property/" data-group="property">Недвижимость</a>
+      <a href="../banks/" data-group="banks">Деньги</a>
+      <a href="../tourism/">Туризм</a>
+    </nav>
+    <nav class="lang" aria-label="Language"><a href="./" hreflang="ru" lang="ru" aria-current="true">RU</a></nav>
+  </div>
+  <div class="subbar" id="subbar" hidden>
+    <nav class="sub" aria-label="Налоги">
+      <a href="../taxes/">Обзор</a>
+      <a href="../residency/">Резидентство</a>
+      <a href="../pit/">Подоходный<br>налог</a>
+      <a href="../pitcalc/">Калькулятор<br>налога</a>
+      <a href="../remit/">Ситуация:<br>перевод денег</a>
+      <a href="../visas/">Визы<br>и льготы</a>
+      <a href="../russia/">РФ —<br>Таиланд</a>
+      <a href="../business/">Бизнес</a>
+      <a href="../tfrs/">Стандарты<br>отчётности</a>
+      <a href="../calendar/">Календарь</a>
+      <a href="../glossary/">Словарь</a>
+      <a href="../docs/">Документы</a>
+    </nav>
+  </div>
+  <div class="subbar" id="subbar-prop">
+    <nav class="sub" aria-label="Недвижимость">
+      <a href="../property/">Обзор</a>
+      <a href="../invest/">Инвестиции<br>на Пхукете</a>
+      <a href="../decide/">Как принимать<br>решение</a>
+      <a href="../check/">Проверка<br>застройщика</a>
+      <a href="../rights/">Права и формы<br>владения</a>
+      <a href="../buying/">Покупка<br>и сборы</a>
+      <a href="../renting/">Сдача<br>в аренду</a>
+      <a href="../exit/">Продажа<br>и выход</a>
+      <a href="../tokens/">Токены<br>в недвижимости</a> <a aria-current="page" href="../reit/">Фонды<br>REIT</a>
+      <a href="../score/">Модель оценки<br>объекта</a>
+      <a href="../yield/">Доходность<br>сделки</a>
+    </nav>
+  </div>
+  <div class="subbar" id="subbar-banks" hidden>
+    <nav class="sub" aria-label="Деньги">
+      <a href="../banks/">Обзор</a>
+      <a href="../moneyflow/">Круговорот<br>денег</a>
+      <a href="../bot/">Банк<br>Таиланда</a>
+      <a href="../banksystem/">Банковская<br>система</a>
+      <a href="../bangkokbank/">Bangkok<br>Bank</a>
+      <a href="../payments/">Платёжная<br>система</a>
+      <a href="../propertypay/">Платежи<br>за недвижимость</a>
+      <a href="../emoney/">Электронные<br>деньги</a>
+      <a href="../crypto/">Крипто-<br>биржи</a>
+      <a href="../amlo/">AMLO</a>
+    </nav>
+  </div>
+  <div class="subbar" id="subbar-analytics" hidden>
+    <nav class="sub" aria-label="Аналитика">
+      <a href="../analytics/">Обзор</a>
+      <a href="../consumption/">Потребление</a>
+      <a href="../focus/">Верните<br>внимание</a>
+      <a href="../future/">Будущая<br>экономика</a>
+      <a href="../asi/">Фильтр<br>ASI</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="view active" id="v-reit" data-title="Инвестиционные трасты недвижимости (REIT) в Таиланде: доход, налоги и риски">
+  <div class="prose">
+  <h1>Инвестиционные трасты недвижимости (REIT)</h1>
+  <p class="lead">Как получать доход от тайской недвижимости, не покупая квартиру: как устроены REIT, сколько они приносят, какие налоги и риски.</p>
+  <h2>Что это такое</h2>
+  <p>REIT (Real Estate Investment Trust, กองทรัสต์เพื่อการลงทุนในอสังหาริมทรัพย์) — траст, который собирает деньги инвесторов и вкладывает их в готовую недвижимость, приносящую арендный доход: торговые центры, склады и заводы, офисы, отели. Паи траста торгуются на Фондовой бирже Таиланда (SET), как акции. Купив пай, вы получаете долю в доходе от всех объектов траста.</p>
+  <p>В Таиланде REIT пришли на смену фондам недвижимости (Property Fund): часть старых фондов преобразовали в REIT, остальные по-прежнему торгуются на бирже.</p>
+  <h2>Кто регулирует</h2>
+  <ul>
+    <li><b>Закон:</b> Закон о трастах для сделок на рынке капитала (Trust for Transactions in Capital Market Act B.E. 2550, 2007). Правила для REIT действуют с 1 января 2014 года.</li>
+    <li><b>Регулятор:</b> Комиссия по ценным бумагам и биржам Таиланда (SEC, ก.ล.ต.).</li>
+    <li><b>Паи</b> обязательно проходят листинг на бирже SET.</li>
+  </ul>
+  <h2>Как устроен траст</h2>
+  <ul>
+    <li><b>Управляющий трастом (REIT Manager)</b> выбирает объекты, сдаёт их в аренду и управляет трастом в интересах пайщиков.</li>
+    <li><b>Доверительный управляющий (Trustee)</b> держит активы траста в интересах пайщиков и следит за управляющим. Сам траст не является юридическим лицом.</li>
+    <li><b>Пайщики</b> получают выплаты и голосуют по важным вопросам.</li>
+  </ul>
+  <h2>Главные правила SEC</h2>
+  <ul>
+    <li>Траст покупает объект в собственность (freehold) или вкладывается в право аренды (leasehold).</li>
+    <li>Вложения в недвижимость — не меньше 500 млн бат, объекты указываются заранее.</li>
+    <li>Больше 75% активов — объекты, которые уже приносят доход. На строительство и покупку недостроенных объектов — меньше 10%.</li>
+    <li>Пайщикам выплачивается не меньше 90% скорректированной чистой прибыли.</li>
+    <li>Долг — меньше 35% стоимости активов, а при инвестиционном кредитном рейтинге — до 60%.</li>
+  </ul>
+  <h2>Какие бывают REIT</h2>
+  <ul>
+    <li><b>Торговые центры</b> — например, CPNREIT (торговые центры Central Pattana).</li>
+    <li><b>Склады и заводы</b> — FTREIT, WHART, WHAIR.</li>
+    <li><b>Отели</b> — DREIT (Dusit Thani), LHHOTEL.</li>
+    <li><b>Выставочные площадки</b> — IMPACT (IMPACT Muang Thong Thani).</li>
+  </ul>
+  <p>Это примеры для понимания, а не рекомендация к покупке.</p>
+  <h2>Сколько приносят</h2>
+  <p>Средняя дивидендная доходность тайских REIT в июне 2025 года была около 9% (оценка JLL) — выше, чем у акций биржи, около 4,4%. Но к выплатам нужно прибавить изменение цены пая, а оно бывает отрицательным. Например, у складского FTREIT выплаты в 2022–2025 годах составляли 6,5–7,3% в год, а цена пая за 5 лет снизилась примерно на 12%.</p>
+  <h2>Налоги</h2>
+  <ul>
+    <li><b>Выплаты</b> физическим лицам облагаются налогом 10% у источника. Резидент Таиланда может считать этот налог окончательным и не включать доход в декларацию. Для нерезидента — 10% или ставка по соглашению об избежании двойного налогообложения.</li>
+    <li><b>Прибыль от продажи паёв</b> физическим лицом освобождена от налога.</li>
+  </ul>
+  <p>Подробнее о налогах физических лиц — на странице <a href="../pit/">«Подоходный налог»</a>.</p>
+  <h2>Может ли купить иностранец</h2>
+  <p>Да, через счёт у тайского брокера. Условия открытия счёта для иностранцев у брокеров разные. Доля иностранцев в трасте ограничена: у многих REIT лимит 49% паёв. Он указан в карточке траста на сайте SET (Foreign Limit), там же видно, сколько из него уже занято.</p>
+  <h2>REIT, квартира и токены</h2>
+  <div class="tbl"><table>
+    <tr><th></th><th>Квартира</th><th>REIT</th><th>Токен</th></tr>
+    <tr><td><b>Порог входа</b></td><td>миллионы бат</td><td>от нескольких тысяч бат</td><td>по условиям размещения</td></tr>
+    <tr><td><b>Кто управляет</b></td><td>вы или управляющая компания</td><td>управляющий трастом</td><td>эмитент</td></tr>
+    <tr><td><b>Ремонт, электричество, простой</b></td><td>за ваш счёт</td><td>нет</td><td>нет</td></tr>
+    <tr><td><b>Как продать</b></td><td>месяцы</td><td>за день на бирже</td><td>может не торговаться</td></tr>
+    <tr><td><b>Что у вас в собственности</b></td><td>квартира на ваше имя</td><td>пай траста, не объект</td><td>права по проспекту</td></tr>
+    <tr><td><b>Налог на доход</b></td><td>аренда — по прогрессивной шкале</td><td>10% у источника</td><td>правила для цифровых активов</td></tr>
+  </table></div>
+  <p>Если ваша цель — доход, а не место для жизни, сравните это с реальной доходностью квартиры на странице <a href="../invest/">«Инвестиции на Пхукете»</a>, а с токенами — на странице <a href="../tokens/">«Токены в недвижимости»</a>.</p>
+  <h2>Что важно понимать</h2>
+  <ul>
+    <li><b>Цена пая колеблется,</b> как у акций, и в кризис падает вместе с рынком.</li>
+    <li><b>Leasehold-траст владеет правом аренды на срок,</b> часто 20–30 лет. К концу срока объект возвращается собственнику, и стоимость пая стремится к нулю: часть выплат — по сути возврат ваших же денег. Смотрите в названии траста слово Leasehold и срок аренды.</li>
+    <li><b>Отельные REIT зависят от туризма</b> так же, как квартиры на Пхукете: во время пандемии выплаты по ним резко сократились.</li>
+    <li><b>Процентные ставки:</b> когда ставки растут, цена паёв обычно снижается.</li>
+    <li><b>Связанные стороны:</b> часто застройщик или гостиничная сеть продаёт объект трасту и сам остаётся арендатором. Доход траста тогда зависит от этой компании.</li>
+    <li><b>Валютный риск:</b> выплаты и цена пая — в батах.</li>
+  </ul>
+  <p class="rule-box"><b>ПРАВИЛО:</b> перед покупкой откройте карточку траста на сайте SET: freehold или leasehold и срок аренды, выплаты за 5 лет, долг к активам, лимит для иностранцев. Сравнивайте не дивидендную доходность, а полный доход — выплаты плюс изменение цены пая.</p>
+  <p style="font-size:.88rem;color:var(--muted)">Правила SEC и налоги могут меняться. Актуальные правила для REIT публикуются на сайте <a href="https://www.sec.or.th/EN/Pages/LAWANDREGULATIONS/REIT.aspx">Комиссии по ценным бумагам и биржам Таиланда</a>, карточки трастов — на сайте <a href="https://www.set.or.th/en/home">Фондовой биржи Таиланда</a>.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="foot">
+    <div>
+      <b>Таиланд моими глазами</b> — бесплатный справочник на русском и хинди. Составитель: Лина Ли.<br>
+      Материалы подготовлены по открытым официальным источникам, переводы выполнены составителем. Материалы носят справочный характер, не являются налоговой или юридической консультацией и не означают оказания услуг. Первоисточник: Налоговый департамент Таиланда, <a href="https://www.rd.go.th/english/">rd.go.th</a>.</div>
+    <div class="src"><b>Официальные ресурсы для проверки:</b> <a href="https://www.rd.go.th/english/">Налоговый департамент</a>, <a href="https://www.ratchakitcha.soc.go.th/">Royal Gazette (официальные публикации законов)</a>, <a href="https://www.krisdika.go.th/">Государственный совет (тексты законов)</a>, <a href="https://www.dol.go.th/">Земельный департамент</a>, <a href="https://www.bot.or.th/">Банк Таиланда</a>, <a href="https://www.dpa.or.th/">Агентство по защите вкладов</a>, <a href="https://www.sec.or.th/EN/">Комиссия по ценным бумагам и биржам (SEC)</a>, <a href="https://www.amlo.go.th/">Управление по борьбе с отмыванием денег (AMLO)</a>, <a href="https://www.tfac.or.th/">Федерация бухгалтерских профессий (TFAC)</a>, <a href="https://www.ifrs.org/use-around-the-world/use-of-ifrs-standards-by-jurisdiction/view-jurisdiction/thailand/">IFRS Foundation — профиль Таиланда</a>, <a href="https://www.sso.go.th/">Управление социального страхования</a>, <a href="https://www.labour.go.th/">Департамент защиты труда и социального обеспечения</a>, <a href="https://www.excise.go.th/">Акцизный департамент</a>, <a href="https://www.customs.go.th/">Таможенный департамент</a>, <a href="https://www.boi.go.th/">Комитет по инвестициям (BOI)</a>, <a href="https://www.dmf.go.th/">Департамент минерального топлива</a>, <a href="https://www.reic.or.th/">REIC — Центр информации о недвижимости Жилищного банка (Government Housing Bank)</a>.</div>
+  </div>
+</footer>
+
+</body>
+</html>
